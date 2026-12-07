@@ -13,8 +13,8 @@ Halaman dibangun sebagai satu pengalaman scroll: panggung 3D yang dikendalikan s
 
 | Lapisan | Teknologi |
 | --- | --- |
-| Framework | Next.js 15.5.4 (App Router) |
-| UI | React 19.1.1, TypeScript 5.9.3 |
+| Framework | Next.js 15.5.29 (App Router) |
+| UI | React 19.1.10, TypeScript 5.9.3 |
 | Styling | Tailwind CSS v4 (`@theme` tokens, tanpa file config) |
 | 3D | three.js 0.180, @react-three/fiber 9.3, @react-three/drei 10.7 |
 | Animasi | GSAP 3.13 + ScrollTrigger, Lenis 1.3 (smooth scroll) |
@@ -67,6 +67,17 @@ docs/
   ASSET-LICENSES.md    lisensi tiap aset 3D (CC0 1.0, Mint.gg)
   CONTENT-VERIFICATION.md  sumber tiap fakta + daftar data yang sengaja tidak dibuat
 ```
+
+## Keamanan
+
+Versi dependensi sengaja dikunci pada rilis yang sudah dipatch untuk
+**CVE-2025-66478 / CVE-2025-55182 (React2Shell, CVSS 10.0)**:
+
+- `next@15.5.29` (minimum patched di jalur 15.5.x: 15.5.7)
+- `react@19.1.10` / `react-dom@19.1.10` (minimum patched di jalur 19.1.x: 19.1.2)
+
+Jangan menurunkan versi di bawah angka tersebut. Vercel menolak deploy bila
+mendeteksi Next.js yang rentan.
 
 ## Catatan penting
 
