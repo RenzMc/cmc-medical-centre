@@ -267,6 +267,7 @@ export const navLinks = [
   { href: "#layanan", label: "Layanan" },
   { href: "#fasilitas", label: "Fasilitas" },
   { href: "#bpjs", label: "BPJS" },
+  { href: "#alur", label: "Alur" },
   { href: "#lokasi", label: "Lokasi" },
   { href: "#kontak", label: "Kontak" },
 ];

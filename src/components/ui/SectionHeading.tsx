@@ -23,27 +23,21 @@ export function SectionHeading({
 
   return (
     <div className={className}>
-      <div className="flex items-center gap-3">
-        <span className={`num-label ${dark ? "text-lime" : "text-lime-deep"}`}>{index}</span>
-        <span className={`h-px w-8 ${dark ? "bg-white/25" : "bg-line"}`} />
-        <span
-          className={`text-[0.65rem] font-semibold uppercase tracking-[0.2em] ${
-            dark ? "text-white/55" : "text-ink-soft/70"
-          }`}
-        >
-          {label}
-        </span>
+      <div className={`eyebrow ${dark ? "eyebrow-light" : ""}`}>
+        <span className={`tabular-nums ${dark ? "text-brass-soft" : "text-brass"}`}>{index}</span>
+        <span className="h-3 w-px bg-current opacity-25" />
+        <span>{label}</span>
       </div>
 
       <div
         className={
           align === "between"
-            ? "mt-6 grid gap-6 md:grid-cols-12 md:items-end md:gap-10"
-            : "mt-6"
+            ? "mt-7 grid gap-6 md:grid-cols-12 md:items-end md:gap-12"
+            : "mt-7"
         }
       >
         <h2
-          className={`display-lg ${dark ? "text-white" : "text-navy"} ${
+          className={`display-2 ${dark ? "text-white" : "text-navy"} ${
             align === "between" ? "md:col-span-7" : ""
           }`}
         >
@@ -51,8 +45,8 @@ export function SectionHeading({
         </h2>
         {description && (
           <div
-            className={`lede ${dark ? "text-white/65" : ""} ${
-              align === "between" ? "md:col-span-5 md:pb-1.5" : "mt-4 max-w-2xl"
+            className={`lede ${dark ? "text-white/60" : ""} ${
+              align === "between" ? "md:col-span-5 md:pb-2" : "mt-5 max-w-2xl"
             }`}
           >
             {description}

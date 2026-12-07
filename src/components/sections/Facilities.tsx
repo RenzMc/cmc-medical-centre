@@ -1,99 +1,80 @@
 import { facilities } from "@/config/site";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { MedicalShowcase } from "@/components/3d/MedicalShowcase";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Facilities() {
   return (
-    <section id="fasilitas" className="relative overflow-hidden bg-navy py-20 text-white md:py-28 lg:py-32">
-      {/* Latar dekoratif */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_85%_0%,rgba(38,117,185,0.35),transparent_60%)]" />
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-[28rem] w-[28rem] rounded-full bg-lime/10 blur-[100px]" />
+    <section id="fasilitas" className="relative overflow-hidden bg-navy py-24 text-white md:py-32">
+      {/* Cahaya lembut */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_-10%,rgba(156,203,74,0.14),transparent_62%)]" />
+      <div className="pointer-events-none absolute -left-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-navy-soft/40 blur-[120px]" />
 
-      <div className="container-cmc relative">
+      <div className="container-lux relative">
         <Reveal>
-          <div className="flex items-center gap-3">
-            <span className="num-label text-lime">03</span>
-            <span className="h-px w-8 bg-white/20" />
-            <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/55">
-              Fasilitas
-            </span>
-          </div>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
-            <h2 className="display-lg md:col-span-7">
-              Ruang yang mendukung
-              <br className="hidden sm:block" /> proses penyembuhan.
-            </h2>
-            <p className="lede text-white/65 md:col-span-5 md:pb-1.5">
-              Fasilitas klinik dirancang untuk kebutuhan pemeriksaan, perawatan, dan penunjang
-              diagnosis — dalam satu alur yang mudah dipahami pasien.
-            </p>
-          </div>
+          <SectionHeading
+            tone="dark"
+            index="03"
+            label="Fasilitas"
+            title={
+              <>
+                Ruang yang mendukung <span className="italic-accent">proses</span> penyembuhan.
+              </>
+            }
+            description="Fasilitas klinik dirancang untuk kebutuhan pemeriksaan, perawatan, dan penunjang diagnosis — dalam satu alur yang mudah dipahami pasien."
+          />
         </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
-          {/* Daftar fasilitas */}
-          <div className="lg:col-span-5">
-            <ul className="divide-y divide-white/10 border-y border-white/10">
-              {facilities.map((facility, i) => (
-                <Reveal as="li" key={facility.id} delay={i * 50}>
-                  <div className="group flex items-start gap-4 py-4">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.06] text-lime transition-colors group-hover:border-lime/40 group-hover:bg-lime/10">
-                      <Icon name={facility.icon as IconName} className="h-[1.1rem] w-[1.1rem]" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[0.98rem] font-semibold tracking-tight text-white">
-                        {facility.title}
-                      </h3>
-                      <p className="mt-1 text-[0.82rem] leading-relaxed text-white/55">
-                        {facility.description}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
-
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-              <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
-              <p className="text-[0.72rem] leading-relaxed text-white/55">
-                Ketersediaan ruang dan peralatan dapat berbeda pada waktu tertentu. Hubungi klinik
-                untuk memastikan layanan yang Anda butuhkan.
-              </p>
-            </div>
-          </div>
-
-          {/* Showcase 3D */}
-          <div className="lg:col-span-7">
-            <Reveal delay={120}>
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-2.5 backdrop-blur-sm md:p-3">
-                <MedicalShowcase />
-                <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-3">
-                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/45">
-                    Scene 05 — Lingkungan Medis
-                  </p>
-                  <p className="text-[0.62rem] text-white/35">Model 3D konseptual · lisensi CC0</p>
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {facilities.map((facility, i) => (
+            <Reveal key={facility.id} delay={i * 60}>
+              <article className="group relative h-full bg-navy p-7 transition-colors duration-500 hover:bg-navy-soft md:p-9">
+                <div className="flex items-start justify-between">
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-lime transition-colors duration-500 group-hover:border-lime/60 group-hover:bg-lime/10">
+                    <Icon name={facility.icon as IconName} className="h-5 w-5" />
+                  </span>
+                  <span className="font-display text-[0.72rem] tabular-nums text-white/25">
+                    0{i + 1}
+                  </span>
                 </div>
-              </div>
+
+                <h3 className="mt-7 font-display text-[1.2rem] leading-snug text-white">
+                  {facility.title}
+                </h3>
+                <p className="mt-2.5 text-[0.84rem] leading-relaxed text-white/50">
+                  {facility.description}
+                </p>
+
+                <span className="absolute inset-x-0 bottom-0 h-px w-0 bg-lime transition-all duration-700 group-hover:w-full" />
+              </article>
             </Reveal>
-
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              {[
-                { k: "Pemantauan", v: "Monitor pasien" },
-                { k: "Tindakan", v: "Meja pemeriksaan" },
-                { k: "Mobilitas", v: "Kursi roda" },
-              ].map((item) => (
-                <div key={item.k} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3">
-                  <p className="text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-white/35">
-                    {item.k}
-                  </p>
-                  <p className="mt-1 text-[0.75rem] font-medium text-white/80">{item.v}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
+
+        {/* Sorotan IGD */}
+        <Reveal delay={120}>
+          <div className="mt-10 flex flex-col gap-6 rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm md:flex-row md:items-center md:justify-between md:p-9">
+            <div className="flex items-start gap-5">
+              <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-lime text-navy-deep">
+                <span className="pulse-dot absolute inset-0 rounded-full bg-lime/40" />
+                <Icon name="emergency" className="relative h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-display text-[1.35rem] leading-tight text-white">
+                  IGD buka 24 jam, setiap hari.
+                </p>
+                <p className="mt-1.5 max-w-md text-[0.82rem] leading-relaxed text-white/50">
+                  Penanganan awal kondisi darurat dan stabilisasi sebelum rujukan. Ketersediaan
+                  ruang dan peralatan dapat berbeda pada waktu tertentu.
+                </p>
+              </div>
+            </div>
+            <a href="#kontak" className="btn btn-ghost shrink-0">
+              Hubungi klinik
+              <Icon name="arrow" className="h-4 w-4" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

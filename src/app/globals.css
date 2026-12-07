@@ -2,31 +2,41 @@
 
 /* ============================================================
    KLINIK CMC MEDICAL CENTRE — DESIGN TOKENS
-   Palet diturunkan dari identitas visual CMC:
-   lime green, navy, blue, putih.
+   Palet diambil langsung dari bangunan klinik:
+   panel lime, rangka navy, kaca hijau-gelap, lantai beton.
+   Dasar kertas ivory + aksen kuningan tipis memberi kesan tenang
+   dan premium tanpa banyak warna yang saling berebut.
    ============================================================ */
 
 @theme {
-  --color-lime: #80c342;
-  --color-lime-soft: #a8d977;
-  --color-lime-deep: #5d9a2b;
-  --color-navy: #17365d;
-  --color-navy-deep: #0e2340;
-  --color-blue: #2675b9;
-  --color-blue-soft: #6ba6d6;
-  --color-ink: #172b3a;
-  --color-ink-soft: #3c5567;
-  --color-mist: #f5f9f7;
-  --color-paper: #ffffff;
-  --color-line: #e2eae6;
+  --color-lime: #9ccb4a;
+  --color-lime-bright: #b9e063;
+  --color-lime-deep: #6f9a2a;
+  --color-lime-ink: #3f5a12;
 
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #12293f;
+  --color-navy-deep: #0a1a29;
+  --color-navy-soft: #1d3f5c;
+  --color-blue: #2f6f9e;
+
+  --color-brass: #b08d57;
+  --color-brass-soft: #d8c39c;
+
+  --color-ink: #16242f;
+  --color-ink-soft: #566673;
+  --color-ink-faint: #8a969f;
+
+  --color-paper: #f8f6f1;
+  --color-paper-2: #f1eee6;
+  --color-mist: #ecebe3;
+  --color-line: #e0dcd0;
+  --color-line-strong: #cdc7b6;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
-
-  --shadow-soft: 0 1px 2px rgba(23, 43, 58, 0.04), 0 12px 32px -12px rgba(23, 43, 58, 0.14);
-  --shadow-lift: 0 2px 4px rgba(23, 43, 58, 0.05), 0 28px 60px -24px rgba(23, 43, 58, 0.28);
+  --shadow-soft: 0 1px 2px rgba(22, 36, 47, 0.04), 0 18px 40px -28px rgba(22, 36, 47, 0.35);
+  --shadow-lift: 0 2px 6px rgba(22, 36, 47, 0.05), 0 40px 80px -40px rgba(22, 36, 47, 0.4);
 }
 
 /* ============================================================
@@ -48,7 +58,6 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
-    font-variant-ligatures: contextual;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -64,7 +73,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    font-weight: 400;
+    letter-spacing: -0.018em;
     text-wrap: balance;
   }
 
@@ -73,12 +83,10 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 2px solid var(--color-navy);
+    outline-offset: 4px;
   }
 
-  /* Lenis */
   html.lenis,
   html.lenis body {
     height: auto;
@@ -96,85 +104,116 @@
    ============================================================ */
 
 @layer components {
-  .container-cmc {
+  .container-lux {
     width: 100%;
-    max-width: 82rem;
+    max-width: 80rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1.5rem;
   }
   @media (min-width: 768px) {
-    .container-cmc {
-      padding-inline: 2.5rem;
+    .container-lux {
+      padding-inline: 3rem;
     }
   }
   @media (min-width: 1280px) {
-    .container-cmc {
-      padding-inline: 3.5rem;
+    .container-lux {
+      padding-inline: 4rem;
     }
   }
 
+  /* --- Label kecil: huruf kapital, tracking lebar, garis kuningan --- */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--color-ink-soft);
   }
   .eyebrow::before {
     content: "";
-    width: 1.75rem;
+    width: 2rem;
     height: 1px;
-    background: var(--color-lime-deep);
+    background: var(--color-brass);
+  }
+  .eyebrow-light {
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .eyebrow-light::before {
+    background: rgba(216, 195, 156, 0.8);
   }
 
-  .display-xl {
-    font-size: clamp(2.5rem, 7.2vw, 6rem);
-    line-height: 0.98;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-  }
-  .display-lg {
-    font-size: clamp(2rem, 4.6vw, 3.75rem);
-    line-height: 1.02;
-    font-weight: 700;
+  /* --- Tipografi display --- */
+  .display-1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.9rem, 7.4vw, 6.6rem);
+    line-height: 0.94;
+    font-weight: 300;
     letter-spacing: -0.035em;
   }
-  .display-md {
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    line-height: 1.1;
-    font-weight: 700;
+  .display-2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    font-weight: 300;
     letter-spacing: -0.03em;
+  }
+  .display-3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+    line-height: 1.12;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .italic-accent {
+    font-style: italic;
+    font-weight: 300;
   }
 
   .lede {
-    font-size: clamp(1rem, 1.25vw, 1.1875rem);
-    line-height: 1.65;
+    font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+    font-weight: 400;
+  }
+
+  .body-text {
+    font-size: 0.95rem;
+    line-height: 1.85;
     color: var(--color-ink-soft);
   }
 
+  .micro-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  /* --- Tombol --- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0.85rem 1.5rem;
+    gap: 0.65rem;
+    min-height: 3.1rem;
+    padding: 0.9rem 1.7rem;
     border-radius: 999px;
     font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     line-height: 1;
     transition:
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.35s ease,
-      color 0.35s ease,
-      box-shadow 0.35s ease,
-      border-color 0.35s ease;
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s ease,
+      color 0.4s ease,
+      box-shadow 0.4s ease,
+      border-color 0.4s ease;
     will-change: transform;
   }
   .btn:hover {
@@ -187,99 +226,110 @@
   .btn-primary {
     background: var(--color-navy);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgba(23, 54, 93, 0.7);
+    box-shadow: 0 16px 32px -22px rgba(10, 26, 41, 0.9);
   }
   .btn-primary:hover {
     background: var(--color-navy-deep);
-    box-shadow: 0 18px 36px -16px rgba(23, 54, 93, 0.75);
+    box-shadow: 0 24px 44px -24px rgba(10, 26, 41, 0.85);
   }
 
   .btn-lime {
     background: var(--color-lime);
     color: var(--color-navy-deep);
-    box-shadow: 0 10px 24px -12px rgba(128, 195, 66, 0.8);
   }
   .btn-lime:hover {
-    background: var(--color-lime-soft);
+    background: var(--color-lime-bright);
   }
 
   .btn-ghost {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.06);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px);
   }
   .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.5);
   }
 
   .btn-outline {
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--color-line-strong);
     color: var(--color-navy);
-    background: #fff;
+    background: transparent;
   }
   .btn-outline:hover {
     border-color: var(--color-navy);
-    background: var(--color-mist);
+    background: rgba(18, 41, 63, 0.04);
   }
 
-  .card {
-    background: #fff;
+  /* Tautan teks dengan garis bawah tipis */
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-navy);
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
+  }
+
+  .card-lux {
+    background: #fffdf9;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
+    border-radius: 1.5rem;
     box-shadow: var(--shadow-soft);
   }
 
-  .hairline {
-    height: 1px;
-    background: var(--color-line);
-  }
-
   .section-pad {
-    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+    padding-block: clamp(5rem, 9vw, 9rem);
   }
 
-  .num-label {
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--color-lime-deep);
-    font-variant-numeric: tabular-nums;
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: var(--color-line);
   }
 }
 
 /* ============================================================
-   UTILITIES & EFFECTS
+   EFEK & ANIMASI
    ============================================================ */
 
-@utility grain {
-  position: relative;
-}
-
+/* Grain halus — tekstur kertas, bukan noise digital */
 .grain::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.28;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E");
 }
 
-.mask-fade-b {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-}
-
-/* Reveal on scroll (progressive enhancement: visible by default) */
+/* Reveal on scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(26px);
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-in {
   opacity: 1;
@@ -288,6 +338,15 @@
 .no-js .reveal,
 .reveal.is-in {
   opacity: 1;
+}
+
+/* Reveal untuk gambar: tirai terangkat */
+.reveal-mask {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-mask.is-in {
+  clip-path: inset(0 0 0 0);
 }
 
 /* Marquee */
@@ -300,49 +359,70 @@
   }
 }
 .marquee-track {
-  animation: cmc-marquee 38s linear infinite;
+  animation: cmc-marquee 64s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
 
-@keyframes cmc-scroll-hint {
+/* Petunjuk gulir */
+@keyframes cmc-scroll-line {
   0% {
-    transform: translateY(-60%);
-    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
   }
-  35% {
-    opacity: 1;
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
   }
   100% {
-    transform: translateY(140%);
-    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: bottom;
   }
 }
-.scroll-hint-dot {
-  animation: cmc-scroll-hint 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.scroll-line {
+  animation: cmc-scroll-line 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-@keyframes cmc-pulse-ring {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
+@keyframes cmc-pulse {
+  0%,
   100% {
-    opacity: 0;
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
   }
 }
-.pulse-ring::after {
+.pulse-dot {
+  animation: cmc-pulse 2.6s ease-in-out infinite;
+}
+
+/* Kilau tipis pada tombol utama */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 999px;
-  border: 1px solid var(--color-lime);
-  animation: cmc-pulse-ring 2.6s ease-out infinite;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sheen:hover::before {
+  transform: translateX(120%);
 }
 
 /* Reduced motion */
@@ -355,22 +435,18 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .reveal-mask {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 }
 
-/* Hide scrollbar for horizontal scrollers */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Mode pratinjau (QA/poster): sembunyikan seluruh UI panggung */
-[data-clean="true"] [data-stage-ui] {
-  display: none !important;
 }

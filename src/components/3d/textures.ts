@@ -62,7 +62,7 @@ export function grassTexture() {
 export function pavingTexture() {
   if (paving) return paving;
   const { c, ctx } = canvas(512);
-  ctx.fillStyle = "#c9c6bc";
+  ctx.fillStyle = "#d9cbb2";
   ctx.fillRect(0, 0, 512, 512);
 
   for (let i = 0; i < 6000; i++) {
@@ -71,8 +71,8 @@ export function pavingTexture() {
     ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.20)" : "rgba(120,116,108,0.18)";
     ctx.fillRect(x, y, 1.6, 1.6);
   }
-  ctx.strokeStyle = "rgba(110,106,98,0.35)";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "rgba(150,142,126,0.12)";
+  ctx.lineWidth = 1;
   for (let i = 0; i <= 512; i += 128) {
     ctx.beginPath();
     ctx.moveTo(i, 0);
@@ -83,7 +83,7 @@ export function pavingTexture() {
     ctx.lineTo(512, i);
     ctx.stroke();
   }
-  paving = finish(c, [10, 10]);
+  paving = finish(c, [40, 32]);
   return paving;
 }
 
