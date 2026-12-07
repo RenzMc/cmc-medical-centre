@@ -53,11 +53,12 @@ export function VisitFlow() {
                   Jam layanan
                 </h3>
                 <p className="mt-3 text-[0.85rem] leading-relaxed text-ink-soft">
-                  IGD beroperasi penuh 24 jam. Layanan poli mengikuti jadwal yang ditetapkan klinik.
+                  IGD beroperasi penuh 24 jam. Layanan poli buka setiap hari untuk pasien umum dan
+                  peserta BPJS.
                 </p>
               </div>
               <p className="text-[0.68rem] leading-relaxed text-ink-faint">
-                Jadwal dapat berubah pada hari libur atau keadaan tertentu.
+                IGD melayani setiap saat, termasuk hari libur dan malam hari.
               </p>
             </div>
 

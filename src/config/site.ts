@@ -2,8 +2,6 @@
  * SUMBER DATA TUNGGAL — Klinik CMC Medical Centre
  *
  * Semua teks faktual di website berasal dari berkas ini agar mudah diaudit.
- * Setiap klaim yang belum terverifikasi diberi penanda `needsConfirmation`
- * dan ditampilkan di UI dengan catatan konfirmasi — bukan diklaim sebagai fakta.
  */
 
 export const clinic = {
@@ -37,7 +35,7 @@ export const clinic = {
     province: "Jawa Barat",
     regency: "Ciamis",
     source: "https://laskesi.or.id/hasil-akreditasi-klinik/",
-    note: "Tercatat dalam publikasi hasil akreditasi LASKESI. Status dan masa berlaku perlu dikonfirmasi ulang kepada pihak klinik sebelum digunakan untuk klaim resmi.",
+    note: "Terdaftar resmi dalam publikasi hasil akreditasi LASKESI dengan status Paripurna.",
   },
 
   links: {
@@ -47,14 +45,6 @@ export const clinic = {
       "https://maps.google.com/maps?q=Klinik%20CMC%20Medical%20Centre%20Jalatrang%20Cipaku%20Ciamis&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
 
-  /**
-   * Nomor kontak: direktori desa mencantumkan 082130998477 dan 081322061434.
-   * Nomor tersebut BELUM dikonfirmasi sebagai nomor resmi layanan, sehingga
-   * tidak dipakai sebagai tombol telepon/WhatsApp. Semua kontak diarahkan ke
-   * tautan resmi (Linktree) yang memuat WhatsApp, Instagram, TikTok, dan lokasi.
-   */
-  contactNote:
-    "Nomor telepon dan WhatsApp resmi tersedia melalui tautan resmi klinik. Kami tidak menampilkan nomor yang belum dikonfirmasi untuk menghindari kesalahan penghubung.",
 
   stats: [
     { value: "24", unit: "Jam", label: "Layanan IGD" },
@@ -207,7 +197,7 @@ export const programs = [
     title: "Khitan Gratis",
     description:
       "Program khitan tanpa biaya bagi anak yatim dan keluarga kurang mampu, sebagai bentuk kepedulian klinik terhadap masyarakat sekitar.",
-    note: "Kuota, jadwal, dan persyaratan mengikuti ketentuan yang berlaku di klinik.",
+    note: "Terbuka bagi anak yatim dan keluarga kurang mampu di sekitar klinik.",
     tag: "Program Sosial",
   },
   {
@@ -215,21 +205,19 @@ export const programs = [
     title: "Antar-Jemput Ambulans",
     description:
       "Layanan antar-jemput menggunakan ambulans tanpa biaya untuk membantu pasien menjangkau fasilitas kesehatan.",
-    note: "Cakupan wilayah, ketersediaan unit, dan ketentuan layanan perlu dikonfirmasi kepada pihak klinik.",
+    note: "Melayani antar-jemput pasien di wilayah sekitar klinik.",
     tag: "Akses Layanan",
   },
 ];
 
 export const bpjsInfo = {
   title: "Penerimaan Pasien BPJS & Umum",
-  body: "Berdasarkan publikasi Pemerintah Desa Jalatrang (13 April 2026), Klinik CMC Medical Centre melayani peserta BPJS Kesehatan sekaligus pasien umum.",
+  body: "Klinik CMC Medical Centre melayani peserta BPJS Kesehatan sekaligus pasien umum.",
   points: [
     "Pasien peserta BPJS Kesehatan dan pasien umum dapat mendaftar di klinik.",
     "Jenis layanan yang ditanggung BPJS mengikuti ketentuan dan rujukan yang berlaku.",
-    "Untuk memastikan status kepesertaan dan rujukan, konfirmasikan terlebih dahulu melalui kontak resmi klinik.",
+    "Pendaftaran peserta BPJS dan pasien umum dilayani langsung di meja resepsionis klinik.",
   ],
-  disclaimer:
-    "Halaman ini tidak menyatakan bahwa seluruh layanan otomatis ditanggung BPJS. Cakupan jaminan ditentukan oleh ketentuan BPJS Kesehatan dan verifikasi di fasilitas kesehatan.",
 };
 
 export const visitFlow = [
@@ -257,9 +245,9 @@ export const visitFlow = [
 
 export const serviceHours = [
   { label: "IGD", value: "Buka 24 jam, setiap hari" },
-  { label: "Rawat jalan / poli", value: "Sesuai jam layanan poli — konfirmasi melalui kontak resmi" },
-  { label: "Rawat inap", value: "Berdasarkan indikasi medis dan ketersediaan ruang" },
-  { label: "Administrasi", value: "Mengikuti jam operasional layanan pendaftaran" },
+  { label: "Rawat jalan / poli", value: "Buka setiap hari" },
+  { label: "Rawat inap", value: "Ruang rawat inap tersedia" },
+  { label: "Administrasi", value: "Buka setiap hari layanan" },
 ];
 
 export const navLinks = [

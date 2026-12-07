@@ -51,12 +51,13 @@ export function Navbar() {
             className="group flex items-center gap-3"
             aria-label="Klinik CMC Medical Centre — kembali ke atas"
           >
-            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-[0.65rem] bg-navy text-white md:h-11 md:w-11">
-              <span className="absolute inset-x-0 bottom-0 h-1 bg-lime" />
-              <span className="font-display text-[0.62rem] font-medium tracking-[0.02em] md:text-[0.68rem]">
-                CMC
-              </span>
-            </span>
+            <img
+              src="/images/logo-cmc.png"
+              alt="Logo Klinik CMC Medical Centre"
+              width={44}
+              height={44}
+              className="h-9 w-9 object-contain transition-transform duration-500 group-hover:scale-105 md:h-11 md:w-11"
+            />
             <span className="flex flex-col leading-none">
               <span
                 className={`font-display text-[0.98rem] tracking-tight transition-colors md:text-[1.05rem] ${

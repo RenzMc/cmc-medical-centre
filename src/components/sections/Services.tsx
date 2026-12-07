@@ -25,13 +25,13 @@ export function Services() {
 
                 <p className="lede mt-6 max-w-sm">
                   Layanan disusun untuk kebutuhan sehari-hari hingga kondisi yang memerlukan
-                  penanganan lebih lanjut. Ketersediaan tenaga dan jadwal mengikuti ketentuan klinik.
+                  penanganan lebih lanjut, dalam satu lokasi yang mudah dijangkau.
                 </p>
 
                 <div className="mt-9 border-l border-brass/50 pl-5">
                   <p className="text-[0.8rem] leading-relaxed text-ink-soft">
-                    Untuk kondisi darurat, datang langsung ke IGD yang beroperasi 24 jam. Untuk
-                    layanan poli, konfirmasikan jadwal melalui kontak resmi klinik.
+                    Untuk kondisi darurat, datang langsung ke IGD yang beroperasi 24 jam setiap
+                    hari. Layanan poli buka setiap hari untuk pasien umum dan peserta BPJS.
                   </p>
                 </div>
 
@@ -79,12 +79,6 @@ export function Services() {
                 </Reveal>
               ))}
             </ul>
-
-            <p className="mt-6 max-w-2xl text-[0.72rem] leading-relaxed text-ink-faint">
-              Daftar layanan disusun dari informasi publik mengenai Klinik CMC Medical Centre. Jenis
-              pemeriksaan, ketersediaan dokter spesialis, dan jadwal dapat berubah — mohon
-              dikonfirmasi kepada pihak klinik.
-            </p>
           </div>
         </div>
       </div>

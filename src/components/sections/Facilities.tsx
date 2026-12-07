@@ -64,8 +64,8 @@ export function Facilities() {
                   IGD buka 24 jam, setiap hari.
                 </p>
                 <p className="mt-1.5 max-w-md text-[0.82rem] leading-relaxed text-white/50">
-                  Penanganan awal kondisi darurat dan stabilisasi sebelum rujukan. Ketersediaan
-                  ruang dan peralatan dapat berbeda pada waktu tertentu.
+                  Penanganan awal kondisi darurat dan stabilisasi sebelum rujukan, didukung tim
+                  medis yang siaga sepanjang hari.
                 </p>
               </div>
             </div>

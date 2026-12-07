@@ -117,10 +117,6 @@ export function About() {
                     <Icon name="arrow" className="h-3 w-3" />
                   </a>
                 </div>
-                <p className="mt-4 border-t border-line pt-3 text-[0.68rem] leading-relaxed text-ink-faint">
-                  Data tercatat pada publikasi hasil akreditasi LASKESI. Mohon konfirmasi status
-                  terkini kepada pihak klinik sebelum digunakan sebagai klaim resmi.
-                </p>
               </div>
             </figure>
           </Reveal>

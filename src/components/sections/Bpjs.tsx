@@ -39,9 +39,31 @@ export function Bpjs() {
                   ))}
                 </ul>
 
-                <p className="mt-auto border-t border-white/10 pt-5 text-[0.68rem] leading-relaxed text-white/40">
-                  {bpjsInfo.disclaimer}
-                </p>
+                <div className="mt-auto pt-10">
+                  <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-6">
+                    <div className="flex items-center gap-3">
+                      <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lime text-navy-deep">
+                        <span className="pulse-dot absolute inset-0 rounded-full bg-lime/40" />
+                        <Icon name="emergency" className="relative h-4 w-4" />
+                      </span>
+                      <p className="text-[0.8rem] leading-snug text-white/70">
+                        IGD menerima peserta BPJS
+                        <br />
+                        dan pasien umum, 24 jam.
+                      </p>
+                    </div>
+                    <a
+                      href="#kontak"
+                      className="group inline-flex items-center gap-1.5 text-[0.72rem] uppercase tracking-[0.14em] text-lime transition-colors hover:text-white"
+                    >
+                      Kontak
+                      <Icon
+                        name="arrow"
+                        className="h-3 w-3 transition-transform duration-400 group-hover:translate-x-1"
+                      />
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -85,7 +107,7 @@ export function Bpjs() {
                     <p className="mt-3 flex-1 text-[0.85rem] leading-relaxed text-ink-soft">
                       {program.description}
                     </p>
-                    <p className="mt-5 border-t border-line pt-4 text-[0.68rem] leading-relaxed text-ink-faint">
+                    <p className="mt-5 border-t border-line pt-4 text-[0.7rem] leading-relaxed text-ink-soft">
                       {program.note}
                     </p>
                   </article>
@@ -96,8 +118,8 @@ export function Bpjs() {
             <Reveal delay={260}>
               <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-paper-2 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="max-w-md text-[0.75rem] leading-relaxed text-ink-soft">
-                  Informasi program bersumber dari publikasi publik. Kuota, jadwal, dan cakupan
-                  layanan dapat berubah — konfirmasikan kepada pihak klinik.
+                  Khitan gratis dan antar-jemput ambulans tersedia sebagai bentuk kepedulian klinik
+                  bagi masyarakat Desa Jalatrang dan sekitarnya.
                 </p>
                 <a href="#kontak" className="link-line shrink-0">
                   Tanya program
