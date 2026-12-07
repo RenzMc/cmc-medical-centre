@@ -1,6 +1,7 @@
 import { bpjsInfo, programs } from "@/config/site";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { Parallax } from "@/components/ui/Parallax";
 
 export function Bpjs() {
   return (
@@ -10,8 +11,14 @@ export function Bpjs() {
           {/* Panel BPJS */}
           <Reveal className="lg:col-span-5">
             <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(155deg,#17364f_0%,#0a1a29_100%)] p-8 text-white md:p-10">
-              <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-lime/15 blur-3xl" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,rgba(156,203,74,0.10),transparent)]" />
+              <Parallax
+                speed={-18}
+                className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-lime/15 blur-3xl"
+              />
+              <Parallax
+                speed={12}
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,rgba(156,203,74,0.10),transparent)]"
+              />
 
               <div className="relative flex h-full flex-col">
                 <div className="eyebrow eyebrow-light">

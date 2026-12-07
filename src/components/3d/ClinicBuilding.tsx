@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import { Model } from "./Model";
-import { grassTexture, pavingTexture, asphaltTexture } from "./textures";
+import { grassTexture, pavingTexture } from "./textures";
 import type { Quality } from "@/hooks/useQuality";
 
 /**
@@ -449,7 +449,6 @@ export function ClinicBuilding({ quality }: { quality: Quality }) {
 
   const grass = useMemo(() => grassTexture(), []);
   const paving = useMemo(() => pavingTexture(), []);
-  const asphalt = useMemo(() => asphaltTexture(), []);
   const sign = useMemo(() => signTexture(), []);
   const igd = useMemo(() => igdTexture(), []);
   const banner = useMemo(() => bannerTexture(), []);
@@ -463,20 +462,18 @@ export function ClinicBuilding({ quality }: { quality: Quality }) {
     <group>
       {/* ---------- Tanah & halaman ---------- */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]} receiveShadow>
-        <circleGeometry args={[600, 64]} />
-        <meshStandardMaterial map={grass} roughness={1} color="#e6e3c9" />
+        <circleGeometry args={[420, 64]} />
+        <meshStandardMaterial map={grass} roughness={1} color="#b7bca2" />
       </mesh>
 
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 14]} receiveShadow>
-        <planeGeometry args={[96, 76]} />
-        <meshStandardMaterial map={paving} color="#efe0c4" roughness={0.86} envMapIntensity={0.5} />
+      {/* Halaman perkerasan: membaca sebagai plaza bersih, bukan lapangan. */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, 10]} receiveShadow>
+        <planeGeometry args={[320, 320]} />
+        <meshStandardMaterial map={paving} color="#e7ddc7" roughness={0.88} envMapIntensity={0.45} />
       </mesh>
 
-      {/* jalan di depan */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 33]} receiveShadow>
-        <planeGeometry args={[240, 12]} />
-        <meshStandardMaterial map={asphalt} color="#8b9095" roughness={0.98} />
-      </mesh>
+      {/* Jalan aspal dilepas: pita gelapnya masuk terlalu dekat ke kamera dan
+          memotong plaza. Halaman perkerasan sudah membawa bangunan dengan bersih. */}
 
       {/* ---------- Massa bangunan ---------- */}
       <mesh position={[0, H / 2, 0]} castShadow receiveShadow>
@@ -643,25 +640,6 @@ export function ClinicBuilding({ quality }: { quality: Quality }) {
       <Model src="/models/exterior/park-bench.glb" size={{ width: 1.9 }} position={[8.2, 0, 9.4]} rotation={[0, Math.PI, 0]} />
       <Planter position={[-3.3, 0, 7.2]} />
       <Planter position={[3.3, 0, 7.2]} />
-      <Model src="/models/exterior/round-green-bush.glb" size={{ height: 1.05 }} position={[-15.5, 0, 6.4]} />
-      <Model src="/models/exterior/round-green-bush.glb" size={{ height: 1.05 }} position={[15.5, 0, 6.4]} />
-
-      {/* ---------- Pepohonan di belakang ---------- */}
-      <Model src="/models/exterior/banyan-tree.glb" size={{ height: 7.4 }} position={[-22, 0, -24]} />
-      <Model src="/models/exterior/mango-tree.glb" size={{ height: 6.8 }} position={[-10, 0, -27]} />
-      <Model src="/models/exterior/teak-tree.glb" size={{ height: 8 }} position={[-14, 0, -31]} />
-      <Model src="/models/exterior/banyan-tree.glb" size={{ height: 7.2 }} position={[16, 0, -25]} />
-      <Model src="/models/exterior/mango-tree.glb" size={{ height: 6.4 }} position={[28, 0, -30]} />
-      {dense && (
-        <>
-          <Model src="/models/exterior/italian-cypress-tree.glb" size={{ height: 7 }} position={[-33, 0, -16]} />
-          <Model src="/models/exterior/italian-cypress-tree.glb" size={{ height: 6.8 }} position={[34, 0, -17]} />
-          <Model src="/models/exterior/teak-tree.glb" size={{ height: 7 }} position={[-38, 0, -28]} />
-          <Model src="/models/exterior/palm-tree-cluster.glb" size={{ height: 7 }} position={[42, 0, -26]} />
-          <Model src="/models/exterior/boxwood-hedge-section.glb" size={{ width: 6 }} position={[-24, 0, 5]} />
-          <Model src="/models/exterior/boxwood-hedge-section.glb" size={{ width: 6 }} position={[24, 0, 5]} />
-        </>
-      )}
     </group>
   );
 }

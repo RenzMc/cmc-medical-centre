@@ -1,10 +1,17 @@
 import { services } from "@/config/site";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { Parallax } from "@/components/ui/Parallax";
 
 export function Services() {
   return (
-    <section id="layanan" className="section-pad relative bg-paper-2">
+    <section id="layanan" className="section-pad relative overflow-hidden bg-paper-2">
+      {/* Angka raksasa yang bergerak lebih lambat — penanda bab. */}
+      <div className="pointer-events-none absolute -right-16 top-16 hidden select-none lg:block">
+        <Parallax speed={22}>
+          <span className="font-display text-[20rem] leading-none text-navy/[0.04]">02</span>
+        </Parallax>
+      </div>
       <div className="container-lux">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Kolom kiri */}

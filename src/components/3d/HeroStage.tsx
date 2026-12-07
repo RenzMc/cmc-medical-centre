@@ -1,12 +1,14 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import { ContactShadows, useProgress } from "@react-three/drei";
+import { useProgress } from "@react-three/drei";
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { CameraRig } from "./CameraRig";
 import { ClinicBuilding } from "./ClinicBuilding";
 import { STAGE_LABELS } from "@/config/camera";
+import { INTERIOR_START } from "@/config/interior";
+import { InteriorWalkthrough } from "./InteriorWalkthrough";
 import { usePrefersReducedMotion, useQuality, useWebGLSupport } from "@/hooks/useQuality";
 import { clinic } from "@/config/site";
 import { asset } from "@/lib/asset";
@@ -177,12 +179,12 @@ function HeroLights({
         castShadow={shadows}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
-        shadow-camera-left={-46}
-        shadow-camera-right={46}
-        shadow-camera-top={46}
-        shadow-camera-bottom={-46}
+        shadow-camera-left={-110}
+        shadow-camera-right={110}
+        shadow-camera-top={110}
+        shadow-camera-bottom={-110}
         shadow-camera-near={1}
-        shadow-camera-far={180}
+        shadow-camera-far={320}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
       />
@@ -211,8 +213,11 @@ export function HeroStage() {
   const barRef = useRef<HTMLSpanElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
+  const canvasWrapRef = useRef<HTMLDivElement>(null);
+  const labelPrefixRef = useRef<HTMLSpanElement>(null);
 
   const [inView, setInView] = useState(true);
+  const [interiorActive, setInteriorActive] = useState(false);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
@@ -235,6 +240,23 @@ export function HeroStage() {
 
     const paint = (p: number) => {
       if (barRef.current) barRef.current.style.transform = `scaleX(${Math.max(0.015, p)})`;
+
+      // Fasad 3D memudar tepat saat kamera mencapai pintu masuk, lalu
+      // lapisan tur interior mengambil alih layar.
+      // Saat pengguna meminta gerak dikurangi, tur interior tidak dirender;
+      // fasad 3D dibiarkan tetap terlihat agar layar tidak kosong.
+      const canvasFade =
+        reducedMotion || p <= INTERIOR_START
+          ? 1
+          : Math.max(0, 1 - (p - INTERIOR_START) / 0.045);
+      if (canvasWrapRef.current) {
+        canvasWrapRef.current.style.opacity = canvasFade.toFixed(3);
+      }
+      if (labelPrefixRef.current) {
+        labelPrefixRef.current.textContent =
+          !reducedMotion && p >= INTERIOR_START ? "Interior Klinik" : "Fasad Klinik";
+      }
+      setInteriorActive(p >= INTERIOR_START - 0.005);
 
       const current = [...STAGE_LABELS].reverse().find((s) => p >= s.at) ?? STAGE_LABELS[0];
       if (labelRef.current && labelRef.current.textContent !== current.label) {
@@ -383,17 +405,20 @@ export function HeroStage() {
     <section
       id="jelajah"
       ref={sectionRef}
-      className="relative h-[260vh] w-full bg-[#0d2233] md:h-[320vh]"
+      className="relative h-[380vh] w-full bg-[#0d2233] md:h-[460vh]"
       aria-label="Klinik CMC Medical Centre"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* ---------- 3D ---------- */}
         {showCanvas && (
-          <div className="absolute inset-0">
+          <div
+            ref={canvasWrapRef}
+            className="absolute inset-0 will-change-[opacity]"
+          >
             <Canvas
               shadows={shadows ? "soft" : false}
               dpr={quality === "low" ? [1, 1] : quality === "medium" ? [1, 1.4] : [1, 1.8]}
-              frameloop={inView ? "always" : "never"}
+              frameloop={inView && !interiorActive ? "always" : "never"}
               camera={{ fov: 30, near: 0.1, far: 720, position: [26, 8.8, 48] }}
               gl={{
                 antialias: quality !== "low",
@@ -404,7 +429,7 @@ export function HeroStage() {
                 gl.toneMapping = THREE.ACESFilmicToneMapping;
                 gl.toneMappingExposure = 1.0;
                 gl.outputColorSpace = THREE.SRGBColorSpace;
-                scene.fog = new THREE.Fog("#e7dcc4", 75, 360);
+                scene.fog = new THREE.Fog("#e9dcc0", 60, 250);
               }}
             >
               <Sky />
@@ -416,18 +441,8 @@ export function HeroStage() {
                   <ClinicBuilding quality={quality} />
                 </Suspense>
               </SceneBoundary>
-              {ready && (
-                <ContactShadows
-                  position={[0, 0.03, 0]}
-                  scale={90}
-                  far={14}
-                  blur={2.2}
-                  opacity={0.5}
-                  resolution={quality === "high" ? 1024 : 512}
-                  color="#3a3a2c"
-                  frames={1}
-                />
-              )}
+              {/* Bayangan kontak dilepas: bayangan directional sudah cukup dan
+                  bidang ContactShadows sempat menyisakan tepi persegi di plaza. */}
             </Canvas>
           </div>
         )}
@@ -445,11 +460,14 @@ export function HeroStage() {
           </div>
         )}
 
+        {/* ---------- Tur interior (ruang demi ruang) ---------- */}
+        <InteriorWalkthrough progressRef={progressRef} reducedMotion={reducedMotion} />
+
         {/* ---------- Lapisan sinematik ---------- */}
         <div ref={scrimRef} className="pointer-events-none absolute inset-0 will-change-[opacity]">
-          <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_10%,transparent_48%,rgba(6,18,28,0.26)_100%)]" />
-          <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(to_right,rgba(6,17,27,0.72)_0%,rgba(6,17,27,0.56)_24%,rgba(6,17,27,0.28)_42%,rgba(6,17,27,0.05)_58%,transparent_70%)] md:w-[70%]" />
-          <div className="absolute inset-x-0 bottom-0 h-[26%] bg-[linear-gradient(to_top,rgba(6,17,27,0.4),transparent)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_10%,transparent_52%,rgba(6,18,28,0.14)_100%)]" />
+          <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(to_right,rgba(6,17,27,0.7)_0%,rgba(6,17,27,0.52)_24%,rgba(6,17,27,0.24)_42%,rgba(6,17,27,0.04)_58%,transparent_70%)] md:w-[70%]" />
+          <div className="absolute inset-x-0 bottom-0 h-[22%] bg-[linear-gradient(to_top,rgba(6,17,27,0.24),transparent)]" />
         </div>
         <div className="grain pointer-events-none absolute inset-0 opacity-[0.5]" />
 
@@ -523,7 +541,10 @@ export function HeroStage() {
             </div>
 
             <div className="flex items-center gap-3 text-white/55">
-              <span className="hidden text-[0.55rem] uppercase tracking-[0.24em] sm:inline">
+              <span
+                ref={labelPrefixRef}
+                className="hidden text-[0.55rem] uppercase tracking-[0.24em] sm:inline"
+              >
                 Fasad Klinik
               </span>
               <span className="hidden h-px w-10 bg-white/25 sm:block" />

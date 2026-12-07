@@ -2,13 +2,20 @@ import { facilities } from "@/config/site";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Parallax } from "@/components/ui/Parallax";
 
 export function Facilities() {
   return (
     <section id="fasilitas" className="relative overflow-hidden bg-navy py-24 text-white md:py-32">
       {/* Cahaya lembut */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_-10%,rgba(156,203,74,0.14),transparent_62%)]" />
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-navy-soft/40 blur-[120px]" />
+      <Parallax
+        speed={16}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_-10%,rgba(156,203,74,0.16),transparent_62%)]"
+      />
+      <Parallax
+        speed={-22}
+        className="pointer-events-none absolute -left-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-navy-soft/40 blur-[120px]"
+      />
 
       <div className="container-lux relative">
         <Reveal>

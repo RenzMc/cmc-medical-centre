@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { asset } from "@/lib/asset";
+import { Parallax } from "@/components/ui/Parallax";
 
 const tags = ["IGD 24 Jam", "Rawat Inap", "Poli Umum", "Poli KIA", "Farmasi", "Laboratorium"];
 
@@ -69,14 +70,16 @@ export function About() {
           <Reveal className="lg:col-span-7" delay={160}>
             <figure className="group relative">
               <div className="relative overflow-hidden rounded-[1.75rem] bg-mist">
-                <div className="relative aspect-[12/5] w-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={asset("/images/clinic/facade.jpg")}
-                    alt="Fasad Klinik CMC Medical Centre dengan panel hijau limau, rangka navy, dan kanopi hijau di atas pintu masuk"
-                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
+                <div className="relative aspect-[12/5] w-full overflow-hidden">
+                  <Parallax speed={9} scale={1.14} className="absolute inset-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={asset("/images/clinic/facade.jpg")}
+                      alt="Fasad Klinik CMC Medical Centre dengan panel hijau limau, rangka navy, dan kanopi hijau di atas pintu masuk"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </Parallax>
                   <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,26,41,0.55),transparent_52%)]" />
                   <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-7">
                     <p className="max-w-[16rem] text-[0.72rem] leading-relaxed text-white/85">

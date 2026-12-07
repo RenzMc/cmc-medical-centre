@@ -34,10 +34,15 @@ export const CAMERA_KEYS: CameraKey[] = [
 
 export const STAGE_LABELS = [
   { at: 0.0, label: "Fasad" },
-  { at: 0.3, label: "Papan Nama" },
-  { at: 0.52, label: "Pintu Masuk" },
-  { at: 0.72, label: "Sudut Klinik" },
-  { at: 0.88, label: "Tapak Klinik" },
+  { at: 0.22, label: "Papan Nama" },
+  { at: 0.38, label: "Pintu Masuk" },
+  // Fase tur interior — ruang demi ruang.
+  { at: 0.44, label: "Resepsionis" },
+  { at: 0.565, label: "Koridor" },
+  { at: 0.645, label: "IGD 24 Jam" },
+  { at: 0.735, label: "Rawat Inap" },
+  { at: 0.825, label: "Poli Umum" },
+  { at: 0.915, label: "Farmasi & Lab" },
 ];
 
 const smooth = (t: number) => t * t * (3 - 2 * t);

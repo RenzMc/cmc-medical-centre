@@ -2,6 +2,7 @@ import { clinic } from "@/config/site";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Parallax } from "@/components/ui/Parallax";
 
 export function Location() {
   return (
@@ -23,14 +24,16 @@ export function Location() {
         <Reveal className="mt-14 md:mt-16" delay={80}>
           <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-mist">
             <div className="relative h-[26rem] w-full sm:h-[30rem] lg:h-[36rem]">
-              <iframe
-                title="Peta lokasi Klinik CMC Medical Centre di Desa Jalatrang, Cipaku, Ciamis"
-                src={clinic.links.mapsEmbed}
-                className="absolute inset-0 h-full w-full grayscale-[35%] contrast-[1.02]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              <Parallax speed={7} scale={1.1} className="absolute inset-0">
+                <iframe
+                  title="Peta lokasi Klinik CMC Medical Centre di Desa Jalatrang, Cipaku, Ciamis"
+                  src={clinic.links.mapsEmbed}
+                  className="h-full w-full grayscale-[35%] contrast-[1.02]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </Parallax>
 
               {/* Kartu alamat */}
               <div className="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-8 sm:left-8 sm:w-[23rem]">

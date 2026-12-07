@@ -2,6 +2,7 @@ import { serviceHours, visitFlow } from "@/config/site";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollLine } from "@/components/ui/Parallax";
 
 export function VisitFlow() {
   return (
@@ -22,7 +23,9 @@ export function VisitFlow() {
 
         {/* Langkah */}
         <div className="relative mt-16 md:mt-20">
-          <div className="absolute inset-x-0 top-[1.4rem] hidden h-px bg-line-strong md:block" />
+          <div className="absolute inset-x-0 top-[1.4rem] hidden h-px bg-line-strong/60 md:block">
+            <ScrollLine className="h-px w-full bg-brass" />
+          </div>
           <ol className="grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
             {visitFlow.map((step, i) => (
               <Reveal as="li" key={step.step} delay={i * 90} className="relative">
