@@ -5,16 +5,16 @@ export function Care() {
     <section id="bpjs" className="care">
       <div className="wrap care-grid">
         <div>
-          <h2>Peserta BPJS dan pasien umum dilayani.</h2>
-          <p>
+          <h2 data-reveal="wipe">Peserta BPJS dan pasien umum dilayani.</h2>
+          <p data-reveal="up">
             Pendaftaran keduanya dilakukan di meja resepsionis. Layanan yang ditanggung BPJS mengikuti ketentuan
             dan rujukan yang berlaku.
           </p>
         </div>
 
-        <div className="care-programs">
+        <div className="care-programs" data-reveal="stagger">
           {programs.map((p) => (
-            <article key={p.title}>
+            <article key={p.title} className="rule" data-rule>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
             </article>

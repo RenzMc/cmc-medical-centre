@@ -6,11 +6,15 @@ export function Footer() {
     <footer id="kontak" className="footer">
       <div className="wrap">
         <div className="footer-cta">
-          <h2>Ada yang ingin ditanyakan?</h2>
-          <p>WhatsApp, Instagram, dan TikTok resmi klinik tersedia dalam satu tautan.</p>
-          <a className="btn btn-lime" href={clinic.links.linktree} target="_blank" rel="noopener noreferrer">
+          <h2 data-reveal="wipe">Ada yang ingin ditanyakan?</h2>
+          <p data-reveal="up">WhatsApp, Instagram, dan TikTok resmi klinik tersedia dalam satu tautan.</p>
+          <a className="btn btn-lime" data-magnetic href={clinic.links.linktree} target="_blank" rel="noopener noreferrer">
             Buka kontak resmi
           </a>
+        </div>
+
+        <div className="footer-mark" aria-hidden="true">
+          <p data-parallax="rise">{clinic.motto}</p>
         </div>
 
         <div className="footer-base">

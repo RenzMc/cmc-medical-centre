@@ -6,13 +6,13 @@ export function Visit() {
     <section id="kunjungan" className="visit">
       <div className="wrap">
         <header className="head">
-          <h2>Merencanakan kunjungan</h2>
-          <p>Untuk kondisi darurat, langsung datang ke IGD. Untuk keperluan lain, ikuti alur berikut.</p>
+          <h2 data-reveal="wipe">Merencanakan kunjungan</h2>
+          <p data-reveal="up">Untuk kondisi darurat, langsung datang ke IGD. Untuk keperluan lain, ikuti alur berikut.</p>
         </header>
 
-        <ol className="flow">
+        <ol className="flow" data-reveal="stagger">
           {visitFlow.map((step) => (
-            <li key={step.title}>
+            <li key={step.title} className="rule" data-rule>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </li>
@@ -22,9 +22,9 @@ export function Visit() {
         <div className="place">
           <div className="place-info">
             <h3>Jam layanan</h3>
-            <dl className="hours">
+            <dl className="hours" data-reveal="stagger">
               {serviceHours.map((row) => (
-                <div key={row.label}>
+                <div key={row.label} className="rule rule-b" data-rule>
                   <dt>{row.label}</dt>
                   <dd>{row.value}</dd>
                 </div>
@@ -43,12 +43,12 @@ export function Visit() {
               ))}
             </ul>
 
-            <a className="btn btn-solid" href={clinic.links.maps} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-solid" data-magnetic href={clinic.links.maps} target="_blank" rel="noopener noreferrer">
               Buka di Google Maps
             </a>
           </div>
 
-          <div className="place-map">
+          <div className="place-map" data-reveal="image">
             <iframe
               title="Peta lokasi Klinik CMC Medical Centre"
               src={clinic.links.mapsEmbed}

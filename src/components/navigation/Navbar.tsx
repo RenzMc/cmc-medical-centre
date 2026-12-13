@@ -6,13 +6,39 @@ import { asset } from "@/lib/asset";
 
 export function Navbar() {
   const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
 
+  // Latar padat setelah digulir; bar menyingkir saat membaca ke bawah, kembali saat naik.
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 24);
+      const delta = y - last;
+      if (Math.abs(delta) > 6) {
+        setHidden(y > 520 && delta > 0);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Tautan aktif mengikuti section yang sedang dibaca.
+  useEffect(() => {
+    const ids = ["beranda", ...navLinks.map((l) => l.href.slice(1))];
+    const nodes = ids.map((id) => document.getElementById(id)).filter((n): n is HTMLElement => n !== null);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    nodes.forEach((n) => io.observe(n));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -32,7 +58,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={`nav${solid || open ? " is-solid" : ""}`}>
+    <header className={`nav${solid || open ? " is-solid" : ""}${hidden && !open ? " is-hidden" : ""}`}>
       <div className="wrap nav-row">
         <a href="#beranda" className="nav-brand" onClick={() => setOpen(false)}>
           <img src={asset("/images/logo-cmc.webp")} alt="" width={40} height={40} />
@@ -43,13 +69,19 @@ export function Navbar() {
 
         <nav className="nav-links" aria-label="Navigasi utama">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={l.href} aria-current={current === l.href.slice(1) ? "location" : undefined}>
               {l.label}
             </a>
           ))}
         </nav>
 
-        <a className="btn btn-solid nav-cta" href={clinic.links.linktree} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btn-solid nav-cta"
+          data-magnetic
+          href={clinic.links.linktree}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Hubungi
         </a>
 
@@ -66,12 +98,23 @@ export function Navbar() {
 
       <div id="menu" className={`menu${open ? " is-open" : ""}`} inert={!open}>
         <nav className="wrap" aria-label="Navigasi seluler">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+          {navLinks.map((l, i) => (
+            <a
+              key={l.href}
+              href={l.href}
+              style={{ "--i": i } as React.CSSProperties}
+              onClick={() => setOpen(false)}
+            >
               {l.label}
             </a>
           ))}
-          <a className="btn btn-solid" href={clinic.links.linktree} target="_blank" rel="noopener noreferrer">
+          <a
+            className="btn btn-solid"
+            style={{ "--i": navLinks.length } as React.CSSProperties}
+            href={clinic.links.linktree}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Hubungi klinik
           </a>
         </nav>

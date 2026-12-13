@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { Motion } from "@/components/ui/Motion";
 import { Navbar } from "@/components/navigation/Navbar";
 import { clinic } from "@/config/site";
 
@@ -49,7 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#tentang" className="skip">
           Lewati ke konten utama
         </a>
+        {/* Tanpa JavaScript, hero harus tampil utuh: batalkan keadaan awal intro. */}
+        <noscript>
+          <style>{`.hero .hero-char,.hero .hero-rule,.hero .hero-sky,.hero .hero-hills-inner,.hero .hero-plate-inner,.hero .hero-deck-row,.hero .hero-cue-inner{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <div className="scroll-progress" aria-hidden="true" />
         <SmoothScroll />
+        <Motion />
         <Navbar />
         {children}
       </body>

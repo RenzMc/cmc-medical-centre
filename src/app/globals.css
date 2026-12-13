@@ -56,34 +56,102 @@
   .skip:focus { top: 1rem; }
 
   .btn {
+    --fill: var(--color-lime);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.65rem;
+    white-space: nowrap;
     min-height: 3rem;
     padding-inline: 1.6rem;
     font-size: 0.9rem;
     font-weight: 500;
     border: 1px solid transparent;
     border-radius: 2px;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s;
   }
-  .btn-solid { background: var(--color-navy); color: #fff; }
-  .btn-solid:hover { background: var(--color-navy-deep); }
-  .btn-line { border-color: var(--color-navy); color: var(--color-navy); }
-  .btn-line:hover { background: var(--color-navy); color: #fff; }
-  .btn-lime { background: var(--color-lime); color: var(--color-navy-deep); }
-  .btn-lime:hover { background: #fff; }
+  /* Isian naik dari bawah saat disorot; fokus keyboard mendapat perlakuan yang sama. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill);
+    transform: translateY(101%);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Panah kecil yang menggeser diri; tanda panah miring untuk tautan keluar. */
+  .btn::after {
+    content: "";
+    width: 0.95em;
+    height: 0.95em;
+    background: currentColor;
+    -webkit-mask: var(--arrow) center / contain no-repeat;
+    mask: var(--arrow) center / contain no-repeat;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4'/%3E%3C/svg%3E");
+  }
+  .btn[target="_blank"]::after {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12 12 4M5 4h7v7'/%3E%3C/svg%3E");
+  }
+  .btn:active::before { transform: none; }
+  @media (hover: hover) {
+    .btn:hover::before { transform: none; }
+    .btn:hover::after { transform: translateX(3px); }
+    .btn[target="_blank"]:hover::after { transform: translate(2px, -2px); }
+  }
+  .btn:focus-visible::before { transform: none; }
+  .btn-solid { background: var(--color-navy); color: #fff; --fill: var(--color-lime); }
+  .btn-solid:hover, .btn-solid:focus-visible { color: var(--color-navy-deep); }
+  .btn-line { border-color: var(--color-navy); color: var(--color-navy); --fill: var(--color-navy); }
+  .btn-line:hover, .btn-line:focus-visible { color: #fff; }
+  .btn-lime { background: var(--color-lime); color: var(--color-navy-deep); --fill: #fff; }
 
+  /* Tautan teks: garis lime tetap, garis navy menyapu dari kiri saat disorot. */
   .text-link {
     display: inline-block;
     padding-block: 0.6rem;
     font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--color-lime);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    background:
+      linear-gradient(var(--color-lime), var(--color-lime)) 0 calc(100% - 0.5rem) / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) 0 calc(100% - 0.5rem) / 0 2px no-repeat;
+    transition: background-size 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .text-link:hover { text-decoration-color: currentColor; }
+  .text-link:hover, .text-link:focus-visible { background-size: 100% 2px, 100% 2px; }
+
+  /* Garis pemisah yang bisa "ditarik" oleh JS lewat --rule (bawaan: terlihat penuh). */
+  .rule { position: relative; }
+  .rule::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--rule-color, var(--color-line));
+    transform: scaleX(var(--rule, 1));
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  .rule-b::after { inset: auto 0 0; }
+
+  /* Indikator progres halaman: murni CSS, hanya di browser yang mendukung. */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--color-lime);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress { animation: page-progress linear both; animation-timeline: scroll(root); }
+    }
+  }
 
   /* ---------- Navigasi ---------- */
   .nav {
@@ -91,8 +159,10 @@
     inset: 0 0 auto;
     z-index: 50;
     color: var(--color-navy);
-    transition: background-color 0.35s, box-shadow 0.35s;
+    transition: background-color 0.35s, box-shadow 0.35s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  .nav.is-hidden { transform: translateY(-101%); }
+  .nav.is-hidden:focus-within { transform: none; }
   .nav.is-solid { background: var(--color-porcelain); box-shadow: 0 1px 0 var(--color-line); }
   .nav-row { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; gap: 1.5rem; }
   .nav-brand { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.1; }
@@ -111,14 +181,38 @@
     opacity: 0;
     transition: opacity 0.3s, visibility 0.3s;
   }
+  /* Menu seluler: tautan masuk berurutan saat dibuka. */
+  .menu nav > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu.is-open nav > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 60ms + 80ms);
+  }
   .menu.is-open { visibility: visible; opacity: 1; }
   .menu nav { display: flex; flex-direction: column; padding-block: 0.5rem 1.5rem; }
   .menu nav > a:not(.btn) { padding-block: 0.9rem; border-bottom: 1px solid var(--color-line); font-family: var(--font-display); font-size: 1.35rem; }
   .menu .btn { margin-top: 1.25rem; }
   @media (min-width: 900px) {
     .nav-links { display: flex; gap: 2.25rem; font-size: 0.9rem; }
-    .nav-links a { padding-block: 0.5rem; border-bottom: 2px solid transparent; }
-    .nav-links a:hover { border-color: var(--color-lime); }
+    .nav-links a { position: relative; padding-block: 0.5rem; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--color-lime);
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after, .nav-links a[aria-current]::after {
+      transform: scaleX(1);
+      transform-origin: 0 50%;
+    }
     .nav-cta { display: inline-flex; min-height: 2.5rem; }
     .nav-toggle, .menu { display: none; }
   }
@@ -132,6 +226,44 @@
     overflow: clip;
     background: linear-gradient(to bottom, var(--color-porcelain) 0%, var(--color-sky) 68%, #c9b99f 100%);
   }
+  /* Langit: tiga lapisan lembut yang bergerak dengan kecepatan berbeda. */
+  .hero-sky, .hero-hills { position: absolute; inset: 0; pointer-events: none; }
+  .hero-sun {
+    --s: max(70vw, 80svh);
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    left: calc(50% - var(--s) / 2);
+    top: calc(36% - var(--s) / 2);
+  }
+  .hero-sun-inner {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgb(255 252 236 / 0.95), rgb(233 241 190 / 0.5) 38%, rgb(246 248 247 / 0) 72%);
+  }
+  .hero-clouds { position: absolute; inset: 0; }
+  .hero-clouds-far-inner, .hero-clouds-near-inner { position: absolute; inset: 0 -20%; }
+  .hero-clouds-far-inner {
+    background:
+      radial-gradient(34% 7% at 20% 24%, rgb(255 255 255 / 0.8), transparent 70%),
+      radial-gradient(28% 6% at 58% 15%, rgb(255 255 255 / 0.65), transparent 70%),
+      radial-gradient(30% 6% at 86% 30%, rgb(255 255 255 / 0.6), transparent 70%);
+  }
+  .hero-clouds-near-inner {
+    background:
+      radial-gradient(40% 9% at 30% 40%, rgb(255 255 255 / 0.9), transparent 72%),
+      radial-gradient(34% 8% at 74% 33%, rgb(255 255 255 / 0.8), transparent 72%);
+  }
+  /* Bukit: dua siluet navy sangat tipis di belakang gedung. */
+  .hero-hills {
+    inset: auto 0 var(--plate-bottom, 0px);
+    height: 72%;
+    transform-origin: 50% 100%;
+  }
+  .hero-hills-inner, .hero-hills svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hill-far { fill: var(--color-navy); opacity: 0.09; }
+  .hill-near { fill: var(--color-navy); opacity: 0.14; }
+
   .hero-title {
     position: absolute;
     inset: clamp(5.5rem, 14svh, 9rem) 0 auto;
@@ -139,7 +271,22 @@
     color: var(--color-navy);
   }
   .hero-title h1 { font-size: clamp(3.4rem, min(11.5vw, 19svh), 11rem); line-height: 0.92; letter-spacing: -0.035em; }
-  .hero-title h1 span { display: block; }
+  /* Tiap baris judul adalah topeng; hurufnya naik dari baliknya saat intro. */
+  .hero-line { display: block; overflow: hidden; padding: 0.05em 0.12em 0.14em; margin: -0.05em -0.12em -0.14em; }
+  .hero-word { display: inline-block; white-space: nowrap; }
+  .hero-char { display: inline-block; }
+  /* Garis lime di atas judul: ditarik saat intro, ikut bergerak bersama judul. */
+  .hero-title-inner { position: relative; }
+  .hero-rule {
+    position: absolute;
+    inset: -1.1rem 0 auto;
+    display: block;
+    width: min(100% - 2.5rem, 76rem);
+    height: 3px;
+    margin-inline: auto;
+    background: var(--color-lime);
+    transform-origin: 0 50%;
+  }
   /* Foto gedung: lebar penuh di desktop, dipotong di sisi pada layar sempit. */
   .hero-plate {
     position: absolute;
@@ -150,6 +297,33 @@
     aspect-ratio: 1612 / 538;
   }
   .hero-plate-inner { position: absolute; inset: 0; }
+  /* Cahaya di pintu: bingkai lime yang bernapas, undangan halus untuk menggulir. */
+  .hero-door { position: absolute; pointer-events: none; }
+  .hero-door span {
+    position: absolute;
+    inset: -2%;
+    border: 2px solid var(--color-lime);
+    background: rgb(163 204 57 / 0.14);
+    border-radius: 2px;
+    opacity: 0;
+  }
+  /* Kilau satu kali; disembunyikan dan dipakai hanya oleh intro. */
+  .hero-glint {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .hero-glint-bar {
+    position: absolute;
+    inset: -5% auto -5% 0;
+    width: 26%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  }
   .hero-plate img { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* Halaman depan: lapisan terdekat dari foto yang sama, tepinya dilembutkan. */
   .hero-plate .hero-ground {
@@ -178,17 +352,29 @@
     background: linear-gradient(to top, var(--color-porcelain) 55%, rgb(246 248 247 / 0));
   }
   .hero-deck-row { display: flex; flex-direction: column; gap: 1rem; }
+  /* Ajakan menggulir: hanya di layar lebar, di antara teks dan tombol. */
+  .hero-cue { display: none; }
+  .hero-cue-inner { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--color-muted); }
+  .hero-cue-line { position: relative; display: block; width: 1px; height: 2.25rem; overflow: hidden; background: rgb(14 42 71 / 0.18); }
+  .hero-cue-line::after { content: ""; position: absolute; inset: 0; background: var(--color-navy); transform: translateY(-100%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-cue-line::after { animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .hero-door span { animation: door-breathe 2.6s ease-in-out 2.2s infinite; }
+  }
   .hero-deck p { font-size: 1rem; max-width: 26rem; }
   .hero-deck strong { display: block; font-weight: 600; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .hero-actions .btn { flex: 1 1 9rem; }
+  .hero-actions .btn { flex: 1 1 9rem; padding-inline: 1rem; }
+  @media (max-width: 480px) { .hero-actions .btn::after { display: none; } }
   @media (min-width: 768px) {
     .hero-deck-row { flex-direction: row; align-items: center; justify-content: space-between; }
     .hero-actions .btn { flex: 0 0 auto; }
-      }
+    .hero-cue { display: block; }
+  }
   /* Ponsel: gedung diangkat di atas panel teks supaya pintu tetap terlihat. */
   @media (max-width: 767px) {
     .hero-plate { bottom: 11.5rem; }
+    .hero-hills { --plate-bottom: 11rem; height: 60%; }
     .hero-title { top: 19svh; }
   }
   /* Tablet tegak: gedung diperbesar agar komposisi tetap penuh. */
@@ -213,7 +399,21 @@
     background: linear-gradient(to top, rgb(8 27 48 / 0.92), rgb(8 27 48 / 0.7) 45%, rgb(8 27 48 / 0));
   }
   .hero-inside-title { font-family: var(--font-display); font-size: clamp(2.25rem, 5.5vw, 4.75rem); line-height: 1.05; max-width: 14ch; }
+  .hero-inside-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .hero-inside-line > span { display: block; }
   .hero-inside-note { margin-top: 1rem; font-size: 0.8rem; color: #c8d5df; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero[data-intro="pending"] .hero-char { transform: translateY(118%); }
+    .hero[data-intro="pending"] .hero-rule { transform: scaleX(0); }
+    .hero[data-intro="pending"] :is(.hero-sky, .hero-hills-inner, .hero-plate-inner, .hero-deck-row, .hero-cue-inner) { opacity: 0; }
+    .nav { animation: nav-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
+  }
+  @keyframes nav-in { from { transform: translateY(-100%); opacity: 0; } }
+  @keyframes cue { 60%, 100% { transform: translateY(100%); } }
+  @keyframes door-breathe { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+  @keyframes page-progress { to { transform: scaleX(1); } }
+  @keyframes cap-in { from { opacity: 0; transform: translateY(10px); } }
 
   @media (prefers-reduced-motion: no-preference) {
     .hero { height: 340svh; }
@@ -253,10 +453,18 @@
 
   /* ---------- Layanan per ruang ---------- */
   .rooms { position: relative; z-index: 2; background: var(--color-porcelain); padding-block: clamp(4rem, 9vw, 8rem) 0; border-top: 1px solid var(--color-line); }
-  .rooms-stage { display: none; }
+  .rooms-stage, .rooms-cap { display: none; }
   .rooms-list { display: grid; gap: 4.5rem; padding-bottom: clamp(4rem, 9vw, 8rem); }
   .room-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.5rem; }
-  .room h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--color-navy); }
+  .room h3 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    color: var(--color-navy);
+    width: fit-content;
+    padding-bottom: 0.15em;
+    background: linear-gradient(var(--color-lime), var(--color-lime)) 0 100% / 0 3px no-repeat;
+    transition: background-size 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .room.is-active h3 { background-size: 100% 3px; }
   .room-summary { margin-top: 0.75rem; color: var(--color-muted); max-width: 30rem; }
   .room dl { margin-top: 1.75rem; border-top: 1px solid var(--color-line); }
   .room dl > div { padding-block: 1rem; border-bottom: 1px solid var(--color-line); }
@@ -264,6 +472,7 @@
   .room dd { color: var(--color-muted); font-size: 0.95rem; }
   @media (min-width: 900px) {
     .rooms-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5rem; }
+    .rooms-cap { display: block; }
     .rooms-stage {
       display: block;
       position: sticky;
@@ -281,6 +490,19 @@
       transform: scale(1.12);
       transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .rooms-stage::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 40%;
+      background: linear-gradient(to top, rgb(8 27 48 / 0.78), rgb(8 27 48 / 0));
+      pointer-events: none;
+    }
+    .rooms-cap { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.75rem 2rem; color: #fff; }
+    .rooms-cap p { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; animation: cap-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .rooms-bars { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .rooms-bars span { width: 2.5rem; height: 3px; background: rgb(255 255 255 / 0.35); transform-origin: 0 50%; transition: background-color 0.5s; }
+    .rooms-bars span.is-on { background: var(--color-lime); }
     .rooms-stage img.is-past { clip-path: inset(0); }
     .rooms-stage img.is-on { clip-path: inset(0); transform: scale(1); }
     .rooms-list { gap: 0; padding-bottom: 2rem; }
@@ -293,7 +515,7 @@
   .care-grid { display: grid; gap: 3.5rem; }
   .care h2 { max-width: 14ch; }
   .care h2 + p { margin-top: 1.5rem; color: #b9c8d6; max-width: 30rem; }
-  .care article { padding-block: 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
+  .care article { --rule-color: rgb(255 255 255 / 0.18); padding-block: 1.75rem; }
   .care h3 { font-size: 1.9rem; color: var(--color-lime); }
   .care article p { margin-top: 0.5rem; color: #dbe4ec; max-width: 28rem; }
   @media (min-width: 900px) {
@@ -302,8 +524,8 @@
 
   /* ---------- Kunjungan ---------- */
   .visit { padding-block: clamp(4.5rem, 10vw, 8rem); }
-  .flow { display: grid; counter-reset: step; border-top: 1px solid var(--color-line); }
-  .flow li { counter-increment: step; padding-block: 1.75rem; border-bottom: 1px solid var(--color-line); }
+  .flow { display: grid; counter-reset: step; border-bottom: 1px solid var(--color-line); }
+  .flow li { counter-increment: step; padding-block: 1.75rem; }
   .flow li::before { content: counter(step); display: block; font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: #5f7f14; margin-bottom: 0.75rem; }
   .flow h3 { font-size: 1.45rem; color: var(--color-navy); }
   .flow p { margin-top: 0.5rem; color: var(--color-muted); font-size: 0.95rem; }
@@ -311,18 +533,18 @@
     .flow { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
   }
   @media (min-width: 1000px) {
-    .flow { grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--color-line); }
-    .flow li { border: 0; }
+    .flow { grid-template-columns: repeat(4, 1fr); }
   }
   .place { display: grid; gap: 3rem; margin-top: clamp(4rem, 8vw, 6rem); }
   .place h3 { font-size: 1.6rem; color: var(--color-navy); margin-bottom: 1rem; }
   .hours { margin-bottom: 2.5rem; }
-  .hours > div { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 0.75rem; border-bottom: 1px solid var(--color-line); }
+  .hours > div { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 0.75rem; }
   .hours dt { color: var(--color-muted); }
   .hours dd { font-weight: 600; text-align: right; }
   .place ul { margin-top: 0.75rem; color: var(--color-muted); font-size: 0.9rem; }
   .place .btn { margin-top: 1.75rem; }
   .place-map { min-height: 22rem; background: var(--color-sky); }
+  .place-map { overflow: hidden; }
   .place-map iframe { width: 100%; height: 100%; min-height: inherit; border: 0; filter: saturate(0.6); }
   @media (min-width: 900px) {
     .place { grid-template-columns: 24rem 1fr; gap: 5rem; }
@@ -332,6 +554,17 @@
   .footer { background: var(--color-navy); color: #fff; border-top: 10px solid var(--color-lime); }
   .footer-cta { padding-block: clamp(4rem, 9vw, 7rem); }
   .footer-cta p { margin-top: 1rem; margin-bottom: 2rem; color: #c3d1de; max-width: 30rem; }
+  /* Kata merek raksasa: sekadar tekstur tone-on-tone, naik perlahan mengikuti scroll. */
+  .footer-mark { overflow: hidden; margin-bottom: 0.5rem; user-select: none; }
+  .footer-mark p {
+    font-family: var(--font-display);
+    font-size: min(10vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    text-align: center;
+    color: rgb(255 255 255 / 0.07);
+  }
   .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 2rem; border-top: 1px solid rgb(255 255 255 / 0.18); font-size: 0.875rem; }
   .footer-brand { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: 1.1rem; }
   .footer-brand img { background: #fff; border-radius: 50%; padding: 4px; }

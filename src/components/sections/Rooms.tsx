@@ -28,8 +28,8 @@ export function Rooms() {
     <section id="layanan" className="rooms">
       <div className="wrap">
         <header className="head">
-          <h2>Layanan dan ruang klinik</h2>
-          <p>Disusun menurut tempat Anda akan dilayani. Gambar ruang adalah ilustrasi.</p>
+          <h2 data-reveal="wipe">Layanan dan ruang klinik</h2>
+          <p data-reveal="up">Disusun menurut tempat Anda akan dilayani. Gambar ruang adalah ilustrasi.</p>
         </header>
 
         <div className="rooms-grid">
@@ -45,13 +45,22 @@ export function Rooms() {
                 className={i === active ? "is-on" : i < active ? "is-past" : ""}
               />
             ))}
+            <div className="rooms-cap">
+              <p key={active}>{rooms[active].title}</p>
+              <div className="rooms-bars">
+                {rooms.map((room, i) => (
+                  <span key={room.id} className={i <= active ? "is-on" : ""} />
+                ))}
+              </div>
+            </div>
           </div>
 
           <ol ref={list} className="rooms-list">
             {rooms.map((room, i) => (
-              <li key={room.id} data-i={i} className="room">
+              <li key={room.id} data-i={i} className={`room${i === active ? " is-active" : ""}`}>
                 <img
                   className="room-photo"
+                  data-reveal="image"
                   src={asset(room.image)}
                   alt={room.alt}
                   width={1600}

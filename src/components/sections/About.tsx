@@ -5,10 +5,10 @@ export function About() {
   return (
     <section id="tentang" className="about">
       <div className="wrap about-grid">
-        <h2 className="about-statement">
+        <h2 className="about-statement" data-reveal="wipe">
           Pemeriksaan, perawatan, dan penanganan darurat dalam satu klinik yang dekat dengan warga Ciamis.
         </h2>
-        <div className="about-accred">
+        <div className="about-accred" data-reveal="up">
           <p className="about-status">Akreditasi {a.status}</p>
           <p>
             {a.body}, kode fasyankes {a.code}. Berlaku hingga {a.validUntil}.
