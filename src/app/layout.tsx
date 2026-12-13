@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { Motion } from "@/components/ui/Motion";
+import { Atmosphere } from "@/components/motion/Atmosphere";
+import { ScrollDirector } from "@/components/motion/ScrollDirector";
+import { ChapterMarker } from "@/components/motion/ChapterMarker";
 import { Navbar } from "@/components/navigation/Navbar";
 import { clinic } from "@/config/site";
 
@@ -45,7 +47,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${display.variable} ${sans.variable}`}>
+    <html lang="id" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        {/*
+          Kelas `js` dipasang sebelum halaman digambar. Tanpa JavaScript,
+          keadaan awal gerak (teks di balik topeng, elemen yang belum terlihat)
+          tidak pernah dipakai, sehingga seluruh isi tetap terbaca.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a href="#tentang" className="skip">
           Lewati ke konten utama
@@ -54,10 +64,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`.hero .hero-char,.hero .hero-rule,.hero .hero-sky,.hero .hero-hills-inner,.hero .hero-plate-inner,.hero .hero-deck-row,.hero .hero-cue-inner{opacity:1!important;transform:none!important}`}</style>
         </noscript>
+        <Atmosphere />
         <div className="scroll-progress" aria-hidden="true" />
         <SmoothScroll />
-        <Motion />
+        <ScrollDirector />
         <Navbar />
+        <ChapterMarker />
         {children}
       </body>
     </html>

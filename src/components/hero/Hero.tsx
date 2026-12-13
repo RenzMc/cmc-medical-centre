@@ -126,8 +126,11 @@ export function Hero() {
                 )
                 .fromTo(
                   el.querySelectorAll(".hero-char"),
-                  { yPercent: 118 },
-                  { yPercent: 0, duration: 1.25, stagger: { each: 0.035, from: "start" } },
+                  // `y: 0` wajib: keadaan awal di CSS memakai translateY(118%),
+                  // dan GSAP membacanya sebagai y piksel. Tanpa ini, sisa piksel
+                  // itu tertinggal setelah yPercent mencapai nol.
+                  { yPercent: 118, y: 0 },
+                  { yPercent: 0, y: 0, duration: 1.25, stagger: { each: 0.035, from: "start" } },
                   0.4,
                 )
                 .fromTo(q(".hero-rule"), { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "expo.inOut" }, 0.85)
@@ -249,7 +252,16 @@ export function Hero() {
   const [tagA, tagB] = clinic.tagline.split(", ");
 
   return (
-    <section ref={root} id="beranda" className="hero" aria-labelledby="hero-title" data-intro="pending">
+    <section
+      ref={root}
+      id="beranda"
+      className="hero scene scene-hero"
+      aria-labelledby="hero-title"
+      data-intro="pending"
+      data-scene="hero"
+      data-chapter="Kedatangan"
+      data-atmo="#f6f8f7"
+    >
       <div className="hero-stage">
         {/* Langit: matahari, awan jauh, awan dekat. */}
         <div className="hero-sky" aria-hidden="true">
