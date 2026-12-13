@@ -1,261 +1,134 @@
 /**
- * SUMBER DATA TUNGGAL — Klinik CMC Medical Centre
- *
+ * Sumber data tunggal Klinik CMC Medical Centre.
  * Semua teks faktual di website berasal dari berkas ini agar mudah diaudit.
  */
 
 export const clinic = {
   name: "Klinik CMC Medical Centre",
   shortName: "CMC Medical Centre",
-  monogram: "CMC",
   motto: "Be Healthy With Us",
   tagline: "Kesehatan Anda, Prioritas Kami.",
-
   address: {
     street: "Desa Jalatrang, RT 01 / RW 01",
     district: "Kecamatan Cipaku",
     regency: "Kabupaten Ciamis",
     province: "Jawa Barat",
-    country: "Indonesia",
-    full: "Desa Jalatrang, Kecamatan Cipaku, Kabupaten Ciamis, Jawa Barat",
-    mapsQuery: "Klinik CMC Medical Centre Jalatrang Cipaku Ciamis",
   },
-
   landmarks: [
-    "Berada di wilayah Desa Jalatrang, Kecamatan Cipaku",
-    "Dekat dengan Kantor Pemerintahan Desa Jalatrang",
-    "Publikasi lokal menyebutkan lokasi di belakang Masjid Besar Desa Jalatrang",
+    "Dekat Kantor Pemerintahan Desa Jalatrang",
+    "Menurut publikasi lokal, di belakang Masjid Besar Desa Jalatrang",
   ],
-
   accreditation: {
     body: "LASKESI",
     code: "32070300075",
     status: "Paripurna",
     validUntil: "28 Februari 2030",
-    province: "Jawa Barat",
-    regency: "Ciamis",
     source: "https://laskesi.or.id/hasil-akreditasi-klinik/",
-    note: "Terdaftar resmi dalam publikasi hasil akreditasi LASKESI dengan status Paripurna.",
   },
-
   links: {
     linktree: "https://linktr.biz/klinikcmcmedicalcentre",
     maps: "https://www.google.com/maps/search/?api=1&query=Klinik+CMC+Medical+Centre+Jalatrang+Cipaku+Ciamis",
     mapsEmbed:
       "https://maps.google.com/maps?q=Klinik%20CMC%20Medical%20Centre%20Jalatrang%20Cipaku%20Ciamis&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
-
-
-  stats: [
-    { value: "24", unit: "Jam", label: "Layanan IGD" },
-    { value: "Paripurna", unit: "", label: "Status akreditasi LASKESI" },
-    { value: "8", unit: "+", label: "Layanan kesehatan" },
-    { value: "1", unit: "", label: "Lokasi di Ciamis" },
-  ],
 } as const;
 
-export type Service = {
+/**
+ * Layanan dan fasilitas digabung per ruang, sehingga setiap hal
+ * hanya disebut satu kali di halaman.
+ */
+export type Room = {
   id: string;
   title: string;
-  description: string;
-  icon: string;
-  group: "Rawat" | "Ibu & Anak" | "Penunjang" | "Tindakan";
+  summary: string;
+  image: string;
+  alt: string;
+  services: { name: string; detail: string }[];
 };
 
-export const services: Service[] = [
-  {
-    id: "poli-umum",
-    title: "Poli Umum",
-    description:
-      "Pemeriksaan dan konsultasi kesehatan oleh dokter umum untuk keluhan sehari-hari, kontrol penyakit kronis, serta rujukan bila diperlukan.",
-    icon: "stethoscope",
-    group: "Rawat",
-  },
-  {
-    id: "rawat-jalan",
-    title: "Rawat Jalan",
-    description:
-      "Pelayanan rawat jalan sesuai jam layanan poli. Pasien dapat datang langsung maupun membuat janji melalui kontak resmi klinik.",
-    icon: "walk",
-    group: "Rawat",
-  },
-  {
-    id: "rawat-inap",
-    title: "Rawat Inap",
-    description:
-      "Perawatan pasien yang memerlukan observasi dan pemantauan berkelanjutan di ruang rawat inap klinik.",
-    icon: "bed",
-    group: "Rawat",
-  },
-  {
-    id: "igd",
-    title: "IGD 24 Jam",
-    description:
-      "Instalasi Gawat Darurat yang beroperasi 24 jam untuk penanganan awal kondisi darurat dan stabilisasi sebelum rujukan.",
-    icon: "emergency",
-    group: "Rawat",
-  },
-  {
-    id: "poli-kia",
-    title: "Poli KIA",
-    description:
-      "Kesehatan ibu dan anak: pemeriksaan kehamilan, persalinan, perawatan nifas, serta pemeriksaan bayi baru lahir.",
-    icon: "mother",
-    group: "Ibu & Anak",
-  },
-  {
-    id: "kb",
-    title: "Konsultasi KB",
-    description:
-      "Konsultasi dan pelayanan kontrasepsi untuk membantu keluarga merencanakan kehamilan secara terarah.",
-    icon: "shield",
-    group: "Ibu & Anak",
-  },
-  {
-    id: "lab",
-    title: "Laboratorium",
-    description:
-      "Pemeriksaan penunjang laboratorium untuk membantu penegakan diagnosis. Jenis pemeriksaan mengikuti layanan yang tersedia di klinik.",
-    icon: "flask",
-    group: "Penunjang",
-  },
-  {
-    id: "farmasi",
-    title: "Instalasi Farmasi",
-    description:
-      "Penyediaan dan penyerahan obat sesuai resep dokter, dengan informasi penggunaan obat dari petugas farmasi.",
-    icon: "pill",
-    group: "Penunjang",
-  },
-  {
-    id: "khitan",
-    title: "Khitan",
-    description:
-      "Layanan khitan dengan pendampingan tenaga kesehatan. Tersedia program khitan gratis bagi anak yatim dan keluarga kurang mampu.",
-    icon: "care",
-    group: "Tindakan",
-  },
-  {
-    id: "akupuntur",
-    title: "Akupuntur",
-    description:
-      "Terapi akupuntur sebagai layanan pendamping, diberikan oleh tenaga yang menangani layanan ini di klinik.",
-    icon: "needle",
-    group: "Tindakan",
-  },
-];
-
-export type Facility = {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-};
-
-export const facilities: Facility[] = [
+export const rooms: Room[] = [
   {
     id: "igd",
     title: "Instalasi Gawat Darurat",
-    description: "Ruang penanganan awal dengan akses 24 jam dan jalur rujukan.",
-    icon: "emergency",
-  },
-  {
-    id: "ranap",
-    title: "Ruang Rawat Inap",
-    description: "Tempat perawatan dengan pemantauan tenaga kesehatan.",
-    icon: "bed",
-  },
-  {
-    id: "farmasi",
-    title: "Instalasi Farmasi",
-    description: "Penyerahan obat resep dengan konsultasi penggunaan obat.",
-    icon: "pill",
+    summary: "Penanganan awal kondisi darurat dan stabilisasi sebelum rujukan, 24 jam setiap hari.",
+    image: "/images/interior/igd.webp",
+    alt: "Ilustrasi ruang IGD dengan tempat tidur pasien, troli tindakan, dan monitor",
+    services: [{ name: "IGD 24 jam", detail: "Termasuk malam hari dan hari libur." }],
   },
   {
     id: "poli",
     title: "Ruang Poli",
-    description: "Ruang pemeriksaan untuk layanan poli umum dan poli KIA.",
-    icon: "stethoscope",
+    summary: "Pemeriksaan dan konsultasi untuk pasien rawat jalan, ibu, anak, dan keluarga.",
+    image: "/images/interior/poli-umum.webp",
+    alt: "Ilustrasi ruang poli umum dengan meja konsultasi dokter dan tempat tidur periksa",
+    services: [
+      { name: "Poli Umum", detail: "Konsultasi dokter umum, kontrol penyakit kronis, dan rujukan bila diperlukan." },
+      { name: "Poli KIA", detail: "Pemeriksaan kehamilan, persalinan, perawatan nifas, dan pemeriksaan bayi baru lahir." },
+      { name: "Konsultasi KB", detail: "Konsultasi dan pelayanan kontrasepsi." },
+      { name: "Khitan", detail: "Dengan pendampingan tenaga kesehatan." },
+      { name: "Akupuntur", detail: "Terapi pendamping." },
+    ],
   },
   {
-    id: "lab",
-    title: "Laboratorium",
-    description: "Pemeriksaan penunjang untuk membantu diagnosis dokter.",
-    icon: "flask",
+    id: "rawat-inap",
+    title: "Rawat Inap",
+    summary: "Perawatan bagi pasien yang memerlukan observasi dan pemantauan berkelanjutan.",
+    image: "/images/interior/rawat-inap.webp",
+    alt: "Ilustrasi ruang rawat inap dengan dua tempat tidur dan jendela besar",
+    services: [{ name: "Ruang rawat inap", detail: "Pemantauan oleh tenaga kesehatan selama masa rawat." }],
   },
   {
-    id: "tunggu",
-    title: "Ruang Tunggu",
-    description: "Area tunggu pasien dan keluarga dengan akses yang mudah dijangkau.",
-    icon: "chair",
+    id: "penunjang",
+    title: "Farmasi dan Laboratorium",
+    summary: "Penunjang diagnosis dan penyerahan obat di lokasi yang sama.",
+    image: "/images/interior/farmasi-lab.webp",
+    alt: "Ilustrasi ruang farmasi dan laboratorium dengan rak obat dan mikroskop",
+    services: [
+      { name: "Laboratorium", detail: "Pemeriksaan penunjang sesuai layanan yang tersedia di klinik." },
+      { name: "Instalasi Farmasi", detail: "Obat sesuai resep dokter, disertai informasi cara penggunaan." },
+    ],
   },
 ];
 
 export const programs = [
   {
-    id: "khitan-gratis",
-    title: "Khitan Gratis",
-    description:
-      "Program khitan tanpa biaya bagi anak yatim dan keluarga kurang mampu, sebagai bentuk kepedulian klinik terhadap masyarakat sekitar.",
-    note: "Terbuka bagi anak yatim dan keluarga kurang mampu di sekitar klinik.",
-    tag: "Program Sosial",
+    title: "Khitan gratis",
+    description: "Tanpa biaya bagi anak yatim dan keluarga kurang mampu di sekitar klinik.",
   },
   {
-    id: "ambulans",
-    title: "Antar-Jemput Ambulans",
-    description:
-      "Layanan antar-jemput menggunakan ambulans tanpa biaya untuk membantu pasien menjangkau fasilitas kesehatan.",
-    note: "Melayani antar-jemput pasien di wilayah sekitar klinik.",
-    tag: "Akses Layanan",
+    title: "Antar-jemput ambulans",
+    description: "Tanpa biaya, untuk membantu pasien di wilayah sekitar menjangkau klinik.",
   },
-];
-
-export const bpjsInfo = {
-  title: "Penerimaan Pasien BPJS & Umum",
-  body: "Klinik CMC Medical Centre melayani peserta BPJS Kesehatan sekaligus pasien umum.",
-  points: [
-    "Pasien peserta BPJS Kesehatan dan pasien umum dapat mendaftar di klinik.",
-    "Jenis layanan yang ditanggung BPJS mengikuti ketentuan dan rujukan yang berlaku.",
-    "Pendaftaran peserta BPJS dan pasien umum dilayani langsung di meja resepsionis klinik.",
-  ],
-};
+] as const;
 
 export const visitFlow = [
   {
-    step: "01",
-    title: "Datang & daftar",
-    body: "Lakukan pendaftaran di meja resepsionis dengan membawa identitas dan kartu jaminan kesehatan bila ada.",
+    title: "Daftar",
+    body: "Di meja resepsionis, dengan identitas dan kartu jaminan kesehatan bila ada. Tersedia ruang tunggu untuk pasien dan keluarga.",
   },
   {
-    step: "02",
     title: "Pemeriksaan awal",
-    body: "Petugas melakukan pengukuran dasar seperti tekanan darah dan suhu sebelum pemeriksaan dokter.",
+    body: "Petugas mengukur tekanan darah, suhu, dan data dasar lainnya.",
   },
   {
-    step: "03",
     title: "Konsultasi dokter",
-    body: "Dokter memeriksa keluhan, menegakkan diagnosis, dan menentukan tindakan atau pemeriksaan penunjang.",
+    body: "Dokter memeriksa keluhan dan menentukan tindakan atau pemeriksaan penunjang.",
   },
   {
-    step: "04",
-    title: "Obat & tindak lanjut",
-    body: "Resep diambil di instalasi farmasi. Bila perlu, dokter memberikan jadwal kontrol atau rujukan.",
+    title: "Obat dan tindak lanjut",
+    body: "Ambil resep di farmasi. Bila perlu, Anda menerima jadwal kontrol atau rujukan.",
   },
-];
+] as const;
 
 export const serviceHours = [
-  { label: "IGD", value: "Buka 24 jam, setiap hari" },
-  { label: "Rawat jalan / poli", value: "Buka setiap hari" },
-  { label: "Rawat inap", value: "Ruang rawat inap tersedia" },
-  { label: "Administrasi", value: "Buka setiap hari layanan" },
-];
+  { label: "IGD", value: "24 jam, setiap hari" },
+  { label: "Poli dan rawat jalan", value: "Setiap hari" },
+  { label: "Administrasi", value: "Setiap hari layanan" },
+] as const;
 
 export const navLinks = [
   { href: "#tentang", label: "Tentang" },
   { href: "#layanan", label: "Layanan" },
-  { href: "#fasilitas", label: "Fasilitas" },
-  { href: "#bpjs", label: "BPJS" },
-  { href: "#alur", label: "Alur" },
-  { href: "#lokasi", label: "Lokasi" },
-  { href: "#kontak", label: "Kontak" },
-];
+  { href: "#bpjs", label: "BPJS & Program" },
+  { href: "#kunjungan", label: "Kunjungan" },
+] as const;

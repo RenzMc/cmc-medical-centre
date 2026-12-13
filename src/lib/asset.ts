@@ -4,7 +4,7 @@
  * mengembalikan path apa adanya.
  *
  * Next.js otomatis memberi prefix pada `_next/*`, `next/link`, dan `next/image`,
- * tetapi TIDAK pada string biasa seperti `src="/models/x.glb"`. Karena itu
+ * tetapi TIDAK pada string biasa seperti `src="/images/x.webp"`. Karena itu
  * semua referensi aset manual harus lewat helper ini.
  */
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

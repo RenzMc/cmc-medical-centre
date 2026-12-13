@@ -1,42 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Navbar } from "@/components/navigation/Navbar";
 import { clinic } from "@/config/site";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const display = localFont({
+  src: "../fonts/cardo.woff",
+  weight: "400",
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-cardo",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "../fonts/dmsans.woff",
+  weight: "100 900",
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-dmsans",
 });
+
+const description =
+  "Klinik CMC Medical Centre di Desa Jalatrang, Cipaku, Ciamis. IGD 24 jam, rawat inap, poli umum dan KIA, laboratorium, serta farmasi. Melayani pasien BPJS dan umum.";
 
 export const metadata: Metadata = {
-  title: {
-    default: `${clinic.name} — ${clinic.tagline}`,
-    template: `%s · ${clinic.shortName}`,
-  },
-  description:
-    "Klinik CMC Medical Centre di Desa Jalatrang, Kecamatan Cipaku, Kabupaten Ciamis, Jawa Barat. Melayani IGD 24 jam, rawat inap, poli umum, poli KIA, laboratorium, dan farmasi.",
-  keywords: [
-    "Klinik CMC Medical Centre",
-    "klinik Ciamis",
-    "klinik Cipaku",
-    "IGD 24 jam Ciamis",
-    "BPJS Ciamis",
-    "klinik Jalatrang",
-  ],
-  authors: [{ name: clinic.name }],
+  title: `${clinic.name} | ${clinic.tagline}`,
+  description,
+  keywords: ["Klinik CMC Medical Centre", "klinik Ciamis", "klinik Cipaku", "IGD 24 jam Ciamis", "BPJS Ciamis", "klinik Jalatrang"],
   openGraph: {
-    title: `${clinic.name} — ${clinic.tagline}`,
-    description:
-      "Pelayanan kesehatan di Desa Jalatrang, Cipaku, Ciamis: IGD 24 jam, rawat inap, poli umum & KIA, laboratorium, dan farmasi.",
+    title: clinic.name,
+    description,
     locale: "id_ID",
     type: "website",
     siteName: clinic.name,
@@ -47,17 +39,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f6f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1a29" },
-  ],
+  themeColor: "#eef3f4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${fraunces.variable} ${inter.variable}`}>
-      <body className="antialiased">
+    <html lang="id" className={`${display.variable} ${sans.variable}`}>
+      <body>
+        <a href="#tentang" className="skip">
+          Lewati ke konten utama
+        </a>
         <SmoothScroll />
         <Navbar />
         {children}

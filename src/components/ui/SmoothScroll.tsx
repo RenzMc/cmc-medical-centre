@@ -3,64 +3,62 @@
 import { useEffect } from "react";
 
 /**
- * Smooth scroll (Lenis) yang disinkronkan dengan GSAP ScrollTrigger.
- * Dimatikan otomatis bila pengguna memilih reduced motion.
+ * Lenis yang berjalan di ticker GSAP agar sinkron dengan ScrollTrigger.
+ * Tidak aktif bila pengguna memilih reduced motion.
  */
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let lenis: { raf: (t: number) => void; destroy: () => void; on: (e: string, cb: () => void) => void } | null = null;
+    let cancelled = false;
     let cleanup = () => {};
 
-    const init = async () => {
+    void (async () => {
       const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
         import("lenis"),
         import("gsap"),
         import("gsap/ScrollTrigger"),
       ]);
-
+      if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
 
-      const instance = new Lenis({
-        duration: 1.05,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.6,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
-
-      lenis = instance as unknown as typeof lenis;
-
-      instance.on("scroll", ScrollTrigger.update);
-
-      const raf = (time: number) => instance.raf(time * 1000);
+      const lenis = new Lenis({ duration: 1.05 });
+      lenis.on("scroll", ScrollTrigger.update);
+      const raf = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
 
-      // Anchor links → Lenis
+      // Tautan #... digulir halus, fokus keyboard ikut pindah.
       const onClick = (event: MouseEvent) => {
-        const anchor = (event.target as HTMLElement)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
-        if (!anchor) return;
-        const id = anchor.getAttribute("href");
-        if (!id || id === "#") return;
-        const target = document.querySelector(id);
-        if (!target) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        const anchor = (event.target as HTMLElement).closest?.('a[href^="#"]');
+        const hash = anchor?.getAttribute("href");
+        const target = hash && hash !== "#" ? document.querySelector<HTMLElement>(hash) : null;
+        if (!hash || !target) return;
         event.preventDefault();
-        instance.scrollTo(target as HTMLElement, { offset: -84, duration: 1.4 });
+        history.pushState(null, "", hash);
+        // #tentang menutup hero dari bawah, jadi berhenti tepat di tepinya.
+        lenis.scrollTo(target, {
+          offset: hash === "#tentang" ? 0 : -68,
+          force: true,
+          onComplete: () => {
+            target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+          },
+        });
       };
       document.addEventListener("click", onClick);
 
       cleanup = () => {
         document.removeEventListener("click", onClick);
         gsap.ticker.remove(raf);
-        instance.destroy();
+        lenis.destroy();
       };
+    })();
+
+    return () => {
+      cancelled = true;
+      cleanup();
     };
-
-    void init();
-
-    return () => cleanup();
   }, []);
 
   return null;

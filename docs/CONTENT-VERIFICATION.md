@@ -34,7 +34,7 @@ Catatan: alamat ditulis **tanpa nomor rumah dan tanpa kode pos** karena keduanya
 | Status | Paripurna | Halaman hasil akreditasi LASKESI | Perlu konfirmasi ulang |
 | Masa berlaku | 28 Februari 2030 | Halaman hasil akreditasi LASKESI | Perlu konfirmasi ulang |
 
-Di section **Tentang**, kartu akreditasi selalu menampilkan kalimat: *“Tercatat dalam publikasi hasil akreditasi LASKESI. Status dan masa berlaku perlu dikonfirmasi ulang kepada pihak klinik sebelum digunakan untuk klaim resmi.”* Sertifikat fisik tidak dipindai dan tidak direproduksi, karena tidak ada berkas yang diberikan.
+Di section **Tentang** (versi lama), kartu akreditasi menampilkan kalimat: *“Tercatat dalam publikasi hasil akreditasi LASKESI. Status dan masa berlaku perlu dikonfirmasi ulang kepada pihak klinik sebelum digunakan untuk klaim resmi.”* Sertifikat fisik tidak dipindai dan tidak direproduksi, karena tidak ada berkas yang diberikan.
 
 ---
 
@@ -118,19 +118,10 @@ Alasan: nomor dari direktori desa belum dikonfirmasi sebagai nomor resmi layanan
 
 ---
 
-## 9. Visual 3D
+## 9. Visual
 
-Bangunan, interior, furnitur, dan peralatan medis di panggung sinematik adalah **model 3D pihak ketiga berlisensi CC0 1.0** dari katalog Mint.gg, diunduh, dioptimasi, dan disimpan lokal di `public/models/`. Tidak ada model yang dibuat sendiri, tidak ada Blender, dan tidak ada model yang di-hotlink.
-
-Model bangunan luar memakai aset **`hospital-building.glb`** (massa bangunan rumah sakit modern) sebagai representasi konseptual fasilitas kesehatan — bukan replika Klinik CMC Medical Centre. Komposisi eksterior dilengkapi geometri sederhana buatan sendiri untuk kanopi hijau, pilon papan nama, trotoar, jalan, dan taman, agar siluetnya mendekati identitas visual CMC (kapur–navy–putih).
-
-Ruang resepsionis (scene 04) **tidak** memakai shell interior katalog, karena shell tersebut membawa deretan meja kerja kantor yang bertabrakan dengan konsep lobi klinik. Ruang dibangun dari geometri sederhana (lantai, plafon, dinding, bukaan jendela, kaca, kusen) lalu diisi furnitur GLB CC0. Papan nama dinding “CMC Medical Centre” pada scene ini digambar secara prosedural ke kanvas, bukan logo resmi hasil pindaian.
-
-Scene 05 (lingkungan medis) adalah komposisi studio di atas alas dan latar melengkung netral, bukan ruang periksa yang sebenarnya. Detail lisensi per aset ada di `docs/ASSET-LICENSES.md`.
-
-Konsekuensi yang harus diketahui pemilik: panggung 3D **tidak** mereproduksi denah ruangan, jumlah ruang, atau fasad bangunan yang sebenarnya. Identitas CMC dibawa oleh lapisan UI (tipografi, warna, panel teks) dan oleh aksen kapur/navy pada geometri, bukan oleh model yang identik dengan bangunan asli.
-
----
+- **Fasad** (`public/images/clinic/facade-cut.webp`): potongan dari foto fasad yang sudah ada di repo, latar langitnya dibuat transparan. Foto asli memuat tanda air "© 2026 Google", sehingga perlu diganti dengan foto milik klinik atau foto yang izinnya jelas. Spanduk pada foto menampilkan wajah dan nama orang; pastikan klinik menyetujui penayangannya.
+- **Interior** (`public/images/interior/*.webp`): gambar ilustrasi, bukan foto ruang klinik. Website menuliskan keterangan ini di hero dan di section Layanan.
 
 ## 10. Daftar konfirmasi yang diminta ke pihak klinik
 
@@ -144,17 +135,3 @@ Konsekuensi yang harus diketahui pemilik: panggung 3D **tidak** mereproduksi den
 8. Nama dan jadwal dokter, bila ingin section “Dokter” diaktifkan.
 
 ---
-
-## 11. Hasil QA visual & build (final)
-
-**Build produksi.** `npm run build` (Next.js 15.5.4) lulus tanpa error TypeScript maupun lint. Semua 4 halaman dirender statis. Ukuran rute `/` = 271 kB (First Load JS 373 kB), shared JS 102 kB.
-
-**Audit responsif.** Sembilan viewport diuji (360, 375, 430, 768, 1024, 1366, 1440, 1920, 2560 px). Pada seluruh viewport `document.scrollWidth` sama dengan lebar viewport — tidak ada overflow horizontal. Angka elemen "overflow" yang terdeteksi semuanya berasal dari ticker marquee (`flex w-max`) di dalam kontainer `overflow-hidden`, sehingga merupakan positif palsu.
-
-**Kontras hero.** Ditemukan dan diperbaiki satu cacat nyata: pada 768, 1024, dan 2560 px teks putih hero berada di atas gradasi langit terang dan fasad putih sehingga sulit dibaca; pada 2560 px judul terpecah menjadi empat baris sempit. Perbaikan: scrim bawah dan kiri diperkuat, bayangan teks diperdalam, opasitas body dinaikkan ke 88%, dan lebar kolom panel dinaikkan pada breakpoint `xl`/`2xl`. Diverifikasi ulang pada 375, 768, 1024, 1440, dan 2560 px — judul terbaca dua baris dan kontras memadai.
-
-**Panggung 3D.** Jalur kamera diverifikasi terhadap `src/config/camera.ts`: kamera eksterior berhenti di `z = 13.2` (di luar fasad), perpindahan ke dunia interior (`z = 7.2`), medis (`z = 9.4`), dan kembali ke aerial terjadi di balik tirai transisi pada progres 0.70 / 0.84 / 0.92, sehingga tidak ada tembusan geometri yang terlihat. Loading manager (`useProgress`) menampilkan persentase dan bar progres; kegagalan scene ditangkap `SceneBoundary` yang mengalihkan ke poster; perangkat tanpa WebGL langsung memakai poster `aerial.jpg`.
-
-**Peta.** Pada tangkapan layar headless, ubin peta Google tidak termuat (pemblokiran tile di Chromium headless), tetapi kartu tempat dan seluruh kerangka peta tetap dirender. Ini bukan cacat halaman; di peramban normal peta tampil penuh.
-
-**Catatan.** Semua tangkapan layar QA disimpan di `.screenshots/` (awalan `d-` untuk desktop 1440, `m-` untuk mobile 375, `h*` untuk audit hero, `prod-*` untuk build produksi).

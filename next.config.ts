@@ -13,7 +13,7 @@ import type { NextConfig } from "next";
  *      (tanpa garis miring di akhir), mis. CMC_BASE_PATH="/demo/cmc".
  *
  * `NEXT_PUBLIC_BASE_PATH` diteruskan ke `src/lib/asset.ts` agar referensi aset
- * manual (`/models/*.glb`, `/images/*.jpg`) ikut mendapat prefix yang benar.
+ * manual (`/images/*.webp`) ikut mendapat prefix yang benar.
  */
 const isExport = process.env.CMC_EXPORT === "1";
 const BASE_PATH = process.env.CMC_BASE_PATH ?? "";
@@ -34,12 +34,6 @@ const nextConfig: NextConfig = {
         images: { formats: ["image/webp"] },
         async headers() {
           return [
-            {
-              source: "/models/:path*",
-              headers: [
-                { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-              ],
-            },
             {
               source: "/images/:path*",
               headers: [
