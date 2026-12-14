@@ -66,12 +66,12 @@ export function Rooms() {
               <li key={room.id} data-i={i} className={`room${i === active ? " is-active" : ""}`}>
                 <div className="room-media" data-reveal="image">
                   <img
-                  src={asset(room.image)}
-                  alt={room.alt}
-                  width={1600}
-                  height={1067}
-                  loading="lazy"
-                />
+                    src={asset(room.image)}
+                    alt={room.alt}
+                    width={1600}
+                    height={1067}
+                    loading="lazy"
+                  />
                 </div>
                 <h3>{room.title}</h3>
                 <p className="room-summary">{room.summary}</p>
