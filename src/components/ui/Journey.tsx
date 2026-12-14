@@ -23,7 +23,7 @@ export function Journey() {
 
     void (async () => {
       try {
-        const [{ gsap }, { ScrollTrigger }, core, { about }, { rooms }, { care }, { visit }, { footer }, { rail }, { reveals }] =
+        const [{ gsap }, { ScrollTrigger }, core, { about, aboutLite }, { rooms }, { care }, { visit }, { footer }, { rail }, { reveals }] =
           await Promise.all([
             import("gsap"),
             import("gsap/ScrollTrigger"),
@@ -69,6 +69,7 @@ export function Journey() {
 
           reveals(c);
           if (full) about(c);
+          else aboutLite(c);
           rooms(c);
           care(c);
           visit(c);

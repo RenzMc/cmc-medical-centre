@@ -1,5 +1,27 @@
 import { type Ctx, SCRUB, depth, enter, offsetIn, recede, splitWords } from "./core";
 
+/** Versi ringan (ponsel): foto bergeser di dalam bingkainya dan pernyataan naik per kata. */
+export function aboutLite(c: Ctx) {
+  const root = c.q(".about");
+  if (!root) return;
+  const { gsap } = c;
+  depth(c, root);
+
+  const plate = c.q(".about-plate", root)!;
+  gsap.fromTo(
+    c.q("img", plate),
+    { yPercent: -6 },
+    { yPercent: 6, ease: "none", scrollTrigger: { trigger: plate, start: "top bottom", end: "bottom top", scrub: SCRUB } },
+  );
+
+  const statement = c.q(".about-statement", root)!;
+  gsap.fromTo(
+    splitWords(c, statement),
+    { yPercent: 112 },
+    { yPercent: 0, ease: "none", stagger: { amount: 0.5 }, scrollTrigger: { trigger: statement, start: "top 92%", end: "top 45%", scrub: SCRUB } },
+  );
+}
+
 /**
  * Bab 2, Tentang: kelanjutan langsung dari hero.
  *

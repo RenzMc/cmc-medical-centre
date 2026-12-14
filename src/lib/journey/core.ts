@@ -62,26 +62,45 @@ export function splitWords(c: Ctx, el: HTMLElement) {
 }
 
 /**
- * Kedalaman bersama. Setiap [data-depth] di dalam scene bergerak sepanjang scene
- * melintasi layar: nilai d berarti simpangan +-d x setengah tinggi layar.
- * Pada mode lite hanya elemen ber-[data-depth-lite] yang ikut.
+ * Kedalaman bersama. Setiap [data-depth] di dalam scene bergerak saat melintasi layar:
+ * positif = lapisan jauh (lambat), negatif = lapisan dekat (cepat). [data-slide] bergeser
+ * ke samping. Ponsel memakai simpangan yang lebih kecil. Di bab berpin (mode full)
+ * pemicunya seluruh bab, karena posisi di dalam panggung sticky tidak bisa diukur.
  */
 export function depth(c: Ctx, scene: HTMLElement) {
-  c.qa<HTMLElement>("[data-depth]", scene).forEach((el) => {
-    if (!c.full && el.dataset.depthLite === undefined) return;
-    const d = parseFloat(el.dataset.depth ?? "0");
-    if (!d) return;
-    const amp = () => d * window.innerHeight * 0.5;
-    c.gsap.fromTo(
-      el,
-      { y: () => -amp() },
-      {
-        y: () => amp(),
-        ease: "none",
-        scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: SCRUB, invalidateOnRefresh: true },
-      },
-    );
+  const pinned = c.full && scene.matches(".about, .care");
+  const scroll = (el: HTMLElement) => ({
+    trigger: pinned ? scene : el.parentElement!,
+    start: "top bottom",
+    end: "bottom top",
+    scrub: SCRUB,
+    invalidateOnRefresh: true,
   });
+
+  c.qa("[data-depth]", scene).forEach((el) => {
+    const d = parseFloat(el.dataset.depth ?? "0");
+    const amp = () => d * window.innerHeight * (c.full ? 0.5 : 0.26);
+    c.gsap.fromTo(el, { y: () => -amp() }, { y: () => amp(), ease: "none", scrollTrigger: scroll(el) });
+  });
+
+  c.qa("[data-slide]", scene).forEach((el) =>
+    c.gsap.fromTo(el, { xPercent: 4 }, { xPercent: -28, ease: "none", scrollTrigger: scroll(el) }),
+  );
+}
+
+/** Ambang pintu: bab baru masuk sebagai bukaan yang melebar, seperti melangkah ke ruang berikutnya. */
+export function portal(c: Ctx, section: HTMLElement) {
+  const x = c.full ? 7 : 4;
+  const r = c.full ? 48 : 24;
+  c.gsap.fromTo(
+    section,
+    { clipPath: `inset(0% ${x}% 0% ${x}% round ${r}px ${r}px 0px 0px)` },
+    {
+      clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)",
+      ease: "none",
+      scrollTrigger: { trigger: section, start: "top bottom", end: "top 14%", scrub: true },
+    },
+  );
 }
 
 /**

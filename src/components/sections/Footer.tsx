@@ -1,9 +1,11 @@
+import { Layers } from "@/components/ui/Layers";
 import { clinic, navLinks } from "@/config/site";
 import { asset } from "@/lib/asset";
 
 export function Footer() {
   return (
     <footer id="kontak" className="footer">
+      <Layers tone="dark" flip />
       <div className="footer-inner">
       <div className="wrap">
         <div className="footer-cta">

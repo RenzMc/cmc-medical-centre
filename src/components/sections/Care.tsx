@@ -1,3 +1,4 @@
+import { Layers } from "@/components/ui/Layers";
 import { clinic, programs } from "@/config/site";
 
 /**
@@ -10,6 +11,7 @@ export function Care() {
     <section id="bpjs" className="care" data-anchor-vh="1.05">
       <i className="seam" aria-hidden="true" />
       <div className="care-stage">
+        <Layers tone="dark" flip />
         <div className="care-ghost" aria-hidden="true">
           <span className="g-a">BPJS</span>
           <span className="g-b">Umum</span>

@@ -1,4 +1,4 @@
-import { type Ctx, SCRUB, drawSeam, enter, splitWords } from "./core";
+import { type Ctx, SCRUB, depth, drawSeam, enter, portal, splitWords } from "./core";
 
 /**
  * Bab 5, Kunjungan: alur menyala di sepanjang satu benang lime, lalu peta terbuka.
@@ -12,6 +12,15 @@ export function visit(c: Ctx) {
   if (!root) return;
   const { gsap } = c;
   drawSeam(c, root);
+  depth(c, root);
+  portal(c, root);
+
+  // Kamera: isi bab mendekat lalu mengendap saat ambang terbuka.
+  gsap.fromTo(
+    c.q(".visit > .wrap"),
+    { scale: c.full ? 1.07 : 1.03 },
+    { scale: 1, ease: "none", transformOrigin: "50% 0%", scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: SCRUB } },
+  );
 
   // Judul: kata demi kata mengikuti scroll (full) atau muncul sekali (lite).
   const h2 = c.q("[data-scrub='words']", root);
@@ -47,6 +56,8 @@ export function visit(c: Ctx) {
     steps.forEach((li, i) => {
       const at = (i / steps.length) * 0.82;
       enter(c, tl, li, { opacity: 0.28 }, { opacity: 1, duration: 0.14 }, at);
+      // Langkah berbaris pada kedalaman berbeda, lalu sejajar di benang.
+      enter(c, tl, li, { y: horizontal ? 36 + i * 28 : 32 }, { y: 0, duration: 0.3, ease: "power2.out" }, at);
     });
   }
 
@@ -54,6 +65,13 @@ export function visit(c: Ctx) {
   const map = c.q(".place-map", root);
   const veil = c.q(".place-veil", root);
   if (map && veil) {
+    const through = { trigger: map, start: "top bottom", end: "bottom top", scrub: SCRUB };
+    gsap.fromTo(c.q("iframe", map), { scale: 1.2 }, { scale: 1, ease: "none", scrollTrigger: through });
+    if (c.full) {
+      const settle = { trigger: c.q(".place", root), start: "top bottom", end: "top 30%", scrub: SCRUB };
+      gsap.fromTo(c.q(".place-info", root), { y: 60 }, { y: 0, ease: "none", scrollTrigger: settle });
+      gsap.fromTo(map, { y: 140 }, { y: 0, ease: "none", scrollTrigger: { ...settle } });
+    }
     gsap.fromTo(
       veil,
       { scaleY: 1 },

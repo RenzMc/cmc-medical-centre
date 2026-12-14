@@ -1,3 +1,4 @@
+import { Layers } from "@/components/ui/Layers";
 import { clinic, serviceHours, visitFlow } from "@/config/site";
 
 export function Visit() {
@@ -5,6 +6,7 @@ export function Visit() {
   return (
     <section id="kunjungan" className="visit">
       <i className="seam" aria-hidden="true" />
+      <Layers word="Kunjungan" />
       <div className="wrap">
         <header className="head">
           <h2 data-scrub="words">Merencanakan kunjungan</h2>

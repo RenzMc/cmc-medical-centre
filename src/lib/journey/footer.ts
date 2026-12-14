@@ -1,4 +1,4 @@
-import { type Ctx, SCRUB, splitWords } from "./core";
+import { type Ctx, SCRUB, depth, splitWords } from "./core";
 
 /**
  * Bab 6, Kontak: tirai tersingkap.
@@ -21,6 +21,7 @@ export function footer(c: Ctx) {
   const cta = c.q(".footer-cta .btn", foot);
 
   if (!c.full) {
+    depth(c, foot);
     gsap.from([h2, lead, cta], {
       y: 30,
       autoAlpha: 0,
@@ -48,6 +49,12 @@ export function footer(c: Ctx) {
     invalidateOnRefresh: true,
   };
   const words = splitWords(c, h2);
+
+  // Footer menempel (sticky), jadi lapisannya mengikuti progres tirai: yang dekat menempuh jarak lebih jauh.
+  c.qa("[data-depth]", foot).forEach((el) => {
+    const d = parseFloat(el.dataset.depth ?? "0");
+    gsap.fromTo(el, { y: () => -d * window.innerHeight * 0.6 }, { y: 0, ease: "none", scrollTrigger: st });
+  });
 
   gsap.set(words, { yPercent: 112 });
   gsap.set([lead, cta], { y: 26, autoAlpha: 0 });

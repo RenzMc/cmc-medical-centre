@@ -201,6 +201,47 @@
     }
   }
 
+  /* ---------- Lapisan kedalaman bersama (lihat ui/Layers.tsx) ---------- */
+  .layers { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+  .layers-light { color: var(--color-navy); }
+  .layers-dark { color: #fff; }
+  .lx { position: absolute; display: block; font-style: normal; }
+  .lx > b { display: block; width: 100%; height: 100%; font-weight: 400; }
+  .lx-glow { width: max(70vw, 30rem); aspect-ratio: 1; }
+  .lx-glow > b { background: radial-gradient(closest-side, rgb(163 204 57 / 0.16), rgb(163 204 57 / 0)); }
+  .lx-frame { width: clamp(6rem, 19vw, 19rem); aspect-ratio: 3 / 4; }
+  .lx-frame > b { position: relative; border: 1px solid; border-color: color-mix(in srgb, currentColor 14%, transparent); }
+  .lx-frame > b::after { content: ""; position: absolute; inset: 9% -14% -9% 14%; border: 1px solid rgb(163 204 57 / 0.4); }
+  .lx-bar { width: clamp(3rem, 8vw, 8rem); height: 3px; }
+  .lx-bar > b { background: var(--color-lime); }
+  .lx-word { left: 0; bottom: 3%; }
+  .lx-word > b {
+    width: max-content;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 24vw, 24rem);
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0.045;
+    user-select: none;
+  }
+  /* Isi bab selalu di atas lapisan dekoratif. */
+  .about-stage { position: relative; }
+  .about-grid, .footer-inner { position: relative; z-index: 1; }
+  .visit > .wrap { position: relative; z-index: 1; }
+
+  /* Kusen ambang di hero: diam dan tak terlihat tanpa gerak. */
+  .hero-threshold { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+  .hero-threshold i {
+    position: absolute;
+    inset: 16% 14% 0;
+    border: 2px solid var(--color-lime);
+    border-bottom: 0;
+    outline: 1px solid rgb(14 42 71 / 0.25);
+    outline-offset: 10px;
+    opacity: 0;
+    visibility: hidden;
+  }
+
   /* ---------- Navigasi ---------- */
   .nav {
     position: fixed;
@@ -570,6 +611,8 @@
     transform-origin: 0 50%;
   }
 
+  html[data-scene="lite"] .about-plate img { inset: -8% 0; height: 116%; }
+
   /* ---------- Judul section ---------- */
   .head { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
   .head h2, .care h2, .footer h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); }
@@ -585,7 +628,8 @@
   .rooms-ghost { display: none; }
   .rooms-stage, .rooms-cap { display: none; }
   .rooms-list { display: grid; gap: 4.5rem; padding-bottom: clamp(4rem, 9vw, 8rem); }
-  .room-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.5rem; }
+  .room-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 1.5rem; }
+  .room-photo { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
   .room h3 {
     font-size: clamp(1.9rem, 3vw, 2.6rem);
     color: var(--color-navy);
@@ -637,12 +681,13 @@
     .rooms-stage img.is-on { clip-path: inset(0); transform: scale(1); }
     .rooms-list { gap: 0; padding-bottom: 2rem; }
     .room { min-height: 85svh; display: flex; flex-direction: column; justify-content: center; }
-    .room-photo { display: none; }
+    .room-media { display: none; }
   }
   /* Full: foto digerakkan scrub oleh JS; ruang yang sedang dibaca terang, sisanya meredup. */
   html[data-scene="full"] .rooms-stage img { transition: none; }
   html[data-scene="full"] .room { opacity: 0.3; transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
   html[data-scene="full"] .room.is-active { opacity: 1; }
+  html[data-scene="lite"] .rooms-ghost,
   html[data-scene="full"] .rooms-ghost {
     display: block;
     position: absolute;
@@ -663,6 +708,21 @@
   .care { position: relative; z-index: 4; background: var(--color-navy-deep); color: #fff; }
   .care-stage { position: relative; padding-block: clamp(4.5rem, 10vw, 8rem); }
   .care-ghost { display: none; }
+  html[data-scene="lite"] .care-ghost {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    font-family: var(--font-display);
+    font-size: 34vw;
+    line-height: 1;
+    color: rgb(255 255 255 / 0.05);
+    pointer-events: none;
+    user-select: none;
+  }
+  html[data-scene="lite"] .care-ghost .g-b { align-self: flex-end; }
   .care-grid { position: relative; z-index: 1; display: grid; gap: 3.5rem; }
   .care h2 { max-width: 14ch; }
   .care h2 + p { margin-top: 1.5rem; color: #b9c8d6; max-width: 30rem; }

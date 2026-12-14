@@ -1,4 +1,4 @@
-import { type Ctx, SCRUB, depth, drawSeam, enter, recede, splitWords } from "./core";
+import { type Ctx, SCRUB, depth, drawSeam, enter, portal, recede, splitWords } from "./core";
 
 /**
  * Bab 4, BPJS dan program: dua kelompok pasien bertemu di satu pintu.
@@ -18,7 +18,14 @@ export function care(c: Ctx) {
 
   const road = setupRoad(c, stage);
 
+  depth(c, root);
+  portal(c, root);
+
   if (!c.full) {
+    const [a, b] = [c.q(".g-a", stage), c.q(".g-b", stage)];
+    const scrollTrigger = { trigger: root, start: "top bottom", end: "bottom top", scrub: SCRUB };
+    gsap.fromTo(a, { xPercent: -35 }, { xPercent: 12, ease: "none", scrollTrigger });
+    gsap.fromTo(b, { xPercent: 35 }, { xPercent: -12, ease: "none", scrollTrigger });
     gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: { trigger: road.box, start: "top 92%", end: "top 40%", scrub: SCRUB },
@@ -27,7 +34,6 @@ export function care(c: Ctx) {
   }
 
   drawSeam(c, root);
-  depth(c, root);
 
   const grid = c.q(".care-grid", stage)!;
   const heading = c.q("h2", grid)!;

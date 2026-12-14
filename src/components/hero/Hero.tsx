@@ -179,6 +179,14 @@ export function Hero() {
               .to(q(".hero-cue"), { autoAlpha: 0, duration: 0.05 }, 0);
             if (wide) tl.to(q(".hero-clouds-near"), { xPercent: 14, yPercent: -5, duration: 1 }, 0);
 
+            // Lapisan terdepan: kusen membesar melewati kamera, memberi rasa melangkah maju.
+            el.querySelectorAll(".hero-threshold i").forEach((frame, i) => {
+              const at = 0.06 + i * 0.14;
+              tl.fromTo(frame, { scale: 0.45 }, { scale: 2.6, duration: 0.42, ease: "power2.in" }, at)
+                .fromTo(frame, { autoAlpha: 0 }, { autoAlpha: 0.75, duration: 0.14, immediateRender: false }, at)
+                .to(frame, { autoAlpha: 0, duration: 0.12 }, at + 0.3);
+            });
+
             // Babak 2: pintu terbuka menjadi ruang resepsionis.
             tl.fromTo(q(".hero-portal"), vars(closed), { ...vars(ajar), duration: 0.55, ease: "power1.in" }, 0.05)
               .fromTo(q(".hero-portal"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14 }, 0.3)
@@ -327,6 +335,12 @@ export function Hero() {
               <span className="hero-glint-bar" />
             </div>
           </div>
+        </div>
+
+        {/* Ambang: dua kusen tipis yang melintasi kamera saat mendekati pintu. */}
+        <div className="hero-threshold" aria-hidden="true">
+          <i />
+          <i />
         </div>
 
         <div className="hero-frames" aria-hidden="true">

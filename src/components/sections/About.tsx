@@ -1,3 +1,4 @@
+import { Layers } from "@/components/ui/Layers";
 import { clinic } from "@/config/site";
 import { asset } from "@/lib/asset";
 
@@ -12,6 +13,7 @@ export function About() {
   return (
     <section id="tentang" className="about" data-anchor-vh="1">
       <div className="about-stage">
+        <Layers word="Tentang" flip />
         <figure className="about-plate">
           <img
             src={asset("/images/interior/resepsionis.webp")}

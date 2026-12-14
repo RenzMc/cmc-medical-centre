@@ -1,4 +1,4 @@
-import { type Ctx, SCRUB, depth, drawSeam } from "./core";
+import { type Ctx, SCRUB, depth, drawSeam, portal } from "./core";
 
 /**
  * Bab 3, Layanan: foto ruang tersingkap mengikuti bacaan.
@@ -15,6 +15,30 @@ export function rooms(c: Ctx) {
 
   drawSeam(c, root);
   depth(c, root);
+  portal(c, root);
+
+  // Isi tiap ruang datang dari kedalaman berbeda, lalu sejajar saat dibaca.
+  c.qa(".rooms-list > li", root).forEach((li) => {
+    [c.q("h3", li), c.q(".room-summary", li), c.q("dl", li)].forEach((el, i) => {
+      if (!el) return;
+      gsap.fromTo(
+        el,
+        { y: (c.full ? 40 : 14) * (i + 1) },
+        { y: 0, ease: "none", scrollTrigger: { trigger: li, start: "top bottom", end: c.full ? "center 55%" : "top 45%", scrub: SCRUB } },
+      );
+    });
+  });
+
+  // Ponsel: foto bergerak di dalam bingkainya.
+  if (!c.full) {
+    c.qa(".room-media", root).forEach((box) =>
+      gsap.fromTo(
+        c.q("img", box),
+        { yPercent: -6 },
+        { yPercent: 6, ease: "none", scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: SCRUB } },
+      ),
+    );
+  }
 
   const stage = c.q(".rooms-stage", root);
   const imgs = c.qa<HTMLImageElement>(".rooms-stage img", root);

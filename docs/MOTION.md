@@ -15,6 +15,9 @@ Benang lime (rel bab di kiri + garis seam di tiap bab) menyambung semuanya.
 Bersama: `lib/journey/core.ts` (SCRUB, `depth` via `data-depth`, `recede`, `enter`, `splitWords`),
 `lib/journey/rail.ts`, `lib/journey/reveals.ts`, orkestrator `components/ui/Journey.tsx`.
 
+Lapisan bersama: `components/ui/Layers.tsx` (latar, tengah, depan) digerakkan `depth()`;
+`portal()` membuka tiap bab baru (Layanan, BPJS, Kunjungan) seperti ambang pintu.
+
 ## Mode (`html[data-scene]`, diset skrip di `<head>` sebelum cat pertama)
 - `full`: lebar >= 900px dan tinggi >= 620px. Panggung berpin lewat CSS sticky (bukan pin spacer), jadi tanpa layout shift.
 - `lite`: ponsel / layar pendek. Tanpa pin; jalan, benang, tirai peta tetap hidup.

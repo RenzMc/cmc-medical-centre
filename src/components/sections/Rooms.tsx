@@ -1,5 +1,6 @@
 "use client";
 
+import { Layers } from "@/components/ui/Layers";
 import { useEffect, useRef, useState } from "react";
 import { rooms } from "@/config/site";
 import { asset } from "@/lib/asset";
@@ -27,6 +28,7 @@ export function Rooms() {
   return (
     <section id="layanan" className="rooms">
       <i className="seam" aria-hidden="true" />
+      <Layers />
       <div className="rooms-ghost" aria-hidden="true">
         Layanan
       </div>
@@ -62,15 +64,15 @@ export function Rooms() {
           <ol ref={list} className="rooms-list">
             {rooms.map((room, i) => (
               <li key={room.id} data-i={i} className={`room${i === active ? " is-active" : ""}`}>
-                <img
-                  className="room-photo"
-                  data-reveal="image"
+                <div className="room-media" data-reveal="image">
+                  <img
                   src={asset(room.image)}
                   alt={room.alt}
                   width={1600}
                   height={1067}
                   loading="lazy"
                 />
+                </div>
                 <h3>{room.title}</h3>
                 <p className="room-summary">{room.summary}</p>
                 <dl>
