@@ -132,3 +132,13 @@ export const navLinks = [
   { href: "#bpjs", label: "BPJS & Program" },
   { href: "#kunjungan", label: "Kunjungan" },
 ] as const;
+
+/** Bab perjalanan, berurutan dari atas ke bawah halaman (dipakai rel bab). */
+export const chapters = [
+  { href: "#beranda", label: "Beranda" },
+  { href: "#tentang", label: "Tentang" },
+  { href: "#layanan", label: "Layanan" },
+  { href: "#bpjs", label: "BPJS" },
+  { href: "#kunjungan", label: "Kunjungan" },
+  { href: "#kontak", label: "Kontak" },
+] as const;

@@ -36,9 +36,13 @@ export function SmoothScroll() {
         if (!hash || !target) return;
         event.preventDefault();
         history.pushState(null, "", hash);
-        // #tentang menutup hero dari bawah, jadi berhenti tepat di tepinya.
-        lenis.scrollTo(target, {
-          offset: hash === "#tentang" ? 0 : -68,
+        // Bab berpin (Tentang, BPJS) berhenti di titik saat isinya sudah tersusun, bukan di
+        // awal adegan. Kontak ada di dasar halaman. Lainnya berhenti di bawah navbar.
+        const full = document.documentElement.dataset.scene === "full";
+        const vh = full ? Number(target.dataset.anchorVh ?? 0) : 0;
+        const toEnd = full && hash === "#kontak";
+        lenis.scrollTo(toEnd ? lenis.limit : target, {
+          offset: toEnd ? 0 : vh ? window.innerHeight * vh : hash === "#tentang" ? 0 : -68,
           force: true,
           onComplete: () => {
             target.tabIndex = -1;

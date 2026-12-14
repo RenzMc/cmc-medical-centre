@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
-import { Atmosphere } from "@/components/motion/Atmosphere";
-import { ScrollDirector } from "@/components/motion/ScrollDirector";
-import { ChapterMarker } from "@/components/motion/ChapterMarker";
+import { Journey } from "@/components/ui/Journey";
+import { Rail } from "@/components/navigation/Rail";
 import { Navbar } from "@/components/navigation/Navbar";
 import { clinic } from "@/config/site";
 
@@ -45,16 +44,15 @@ export const viewport: Viewport = {
   themeColor: "#eef3f4",
 };
 
+/** full: desktop gerak penuh, lite: ponsel dan layar pendek, off: reduced motion. */
+const SCENE_SCRIPT = `(function(){var d=document.documentElement,m=function(q){return matchMedia(q).matches};d.dataset.scene=m("(prefers-reduced-motion: reduce)")?"off":m("(min-width: 900px) and (min-height: 620px)")?"full":"lite"})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        {/*
-          Kelas `js` dipasang sebelum halaman digambar. Tanpa JavaScript,
-          keadaan awal gerak (teks di balik topeng, elemen yang belum terlihat)
-          tidak pernah dipakai, sehingga seluruh isi tetap terbaca.
-        */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Pilih mode gerak sebelum cat pertama agar tata letak tidak melompat saat JS tiba. */}
+        <script dangerouslySetInnerHTML={{ __html: SCENE_SCRIPT }} />
       </head>
       <body>
         <a href="#tentang" className="skip">
@@ -64,12 +62,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`.hero .hero-char,.hero .hero-rule,.hero .hero-sky,.hero .hero-hills-inner,.hero .hero-plate-inner,.hero .hero-deck-row,.hero .hero-cue-inner{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <Atmosphere />
         <div className="scroll-progress" aria-hidden="true" />
         <SmoothScroll />
-        <ScrollDirector />
+        <Journey />
         <Navbar />
-        <ChapterMarker />
+        <Rail />
         {children}
       </body>
     </html>

@@ -27,18 +27,30 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Tautan aktif mengikuti section yang sedang dibaca.
+  // Tautan aktif mengikuti bab yang sedang dibaca. Dihitung dari posisi scroll (bukan
+  // IntersectionObserver) karena bab berpin saling bertumpuk di layar.
   useEffect(() => {
     const ids = ["beranda", ...navLinks.map((l) => l.href.slice(1))];
     const nodes = ids.map((id) => document.getElementById(id)).filter((n): n is HTMLElement => n !== null);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    nodes.forEach((n) => io.observe(n));
-    return () => io.disconnect();
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const probe = window.innerHeight * 0.45;
+      let id = nodes[0]?.id ?? "";
+      for (const n of nodes) if (n.getBoundingClientRect().top <= probe) id = n.id;
+      setCurrent(id);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {

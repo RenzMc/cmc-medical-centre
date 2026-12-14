@@ -66,10 +66,11 @@ export function Hero() {
           {
             motion: "(prefers-reduced-motion: no-preference)",
             wide: "(min-width: 768px)",
+            full: "(min-width: 900px) and (min-height: 620px)",
             fine: "(hover: hover) and (pointer: fine)",
           },
           (context) => {
-            const { motion, wide, fine } = context.conditions as Record<string, boolean>;
+            const { motion, wide, full, fine } = context.conditions as Record<string, boolean>;
             if (!motion) return;
 
             const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
@@ -126,11 +127,8 @@ export function Hero() {
                 )
                 .fromTo(
                   el.querySelectorAll(".hero-char"),
-                  // `y: 0` wajib: keadaan awal di CSS memakai translateY(118%),
-                  // dan GSAP membacanya sebagai y piksel. Tanpa ini, sisa piksel
-                  // itu tertinggal setelah yPercent mencapai nol.
-                  { yPercent: 118, y: 0 },
-                  { yPercent: 0, y: 0, duration: 1.25, stagger: { each: 0.035, from: "start" } },
+                  { yPercent: 118 },
+                  { yPercent: 0, duration: 1.25, stagger: { each: 0.035, from: "start" } },
                   0.4,
                 )
                 .fromTo(q(".hero-rule"), { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "expo.inOut" }, 0.85)
@@ -152,8 +150,9 @@ export function Hero() {
               scrollTrigger: {
                 trigger: el,
                 start: "top top",
-                // Sisa satu layar dipakai section berikutnya untuk naik menutup hero.
-                end: () => `+=${el.offsetHeight - 2 * stage.clientHeight}`,
+                // Mode full: hero berpin sampai habis, lalu panggung Tentang menyala di atasnya
+                // dengan bingkai yang sama. Mode lite: sisa satu layar dipakai Tentang naik menutup hero.
+                end: () => `+=${el.offsetHeight - (full ? 1 : 2) * stage.clientHeight}`,
                 scrub: 0.6,
                 invalidateOnRefresh: true,
               },
@@ -252,16 +251,7 @@ export function Hero() {
   const [tagA, tagB] = clinic.tagline.split(", ");
 
   return (
-    <section
-      ref={root}
-      id="beranda"
-      className="hero scene scene-hero"
-      aria-labelledby="hero-title"
-      data-intro="pending"
-      data-scene="hero"
-      data-chapter="Kedatangan"
-      data-atmo="#f6f8f7"
-    >
+    <section ref={root} id="beranda" className="hero" aria-labelledby="hero-title" data-intro="pending">
       <div className="hero-stage">
         {/* Langit: matahari, awan jauh, awan dekat. */}
         <div className="hero-sky" aria-hidden="true">
